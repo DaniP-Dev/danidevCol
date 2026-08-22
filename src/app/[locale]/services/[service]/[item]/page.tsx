@@ -1,62 +1,55 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/src/i18n/navigation";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import ContactCTA from "@/src/components/layout/ContactCTA";
 import {
-  generateScenarioStaticParams,
-  getObjectiveSlug,
-  isValidObjectiveScenarioCombination,
-  resolveObjectiveKeyBySlug,
-  resolveScenarioKeyBySlug,
+  generateItemStaticParams,
+  getLegacyRedirectHref,
+  getPillarSlug,
+  isValidPillarItemCombination,
+  resolveItemKeyBySlug,
+  resolveLegacyItemRedirect,
+  resolvePillarKeyBySlug,
 } from "@/src/libs/services";
 import {
+  buildItemAlternates,
   buildPageOpenGraph,
   buildPageTwitter,
-  buildServiceAlternates,
   resolveCanonicalUrl,
 } from "@/src/libs/seo";
 
 interface PageProps {
-  params: Promise<{ service: string; scenario: string; locale: string }>;
+  params: Promise<{ service: string; item: string; locale: string }>;
 }
 
 export async function generateStaticParams() {
-  return generateScenarioStaticParams();
+  return generateItemStaticParams();
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
-  const { service, scenario, locale } = await params;
+  const { service, item, locale } = await params;
   const t = await getTranslations({ locale, namespace: "Services" });
-  const objectiveKey = await resolveObjectiveKeyBySlug(service);
-  const scenarioKey = await resolveScenarioKeyBySlug(scenario);
+  const pillarKey = await resolvePillarKeyBySlug(service);
+  const itemKey = await resolveItemKeyBySlug(item);
 
-  if (
-    !objectiveKey ||
-    !scenarioKey ||
-    !isValidObjectiveScenarioCombination(objectiveKey, scenarioKey)
-  ) {
+  if (!pillarKey || !itemKey || !isValidPillarItemCombination(pillarKey, itemKey)) {
     return { title: { absolute: t("serviceDetail.metadata.notFoundTitle") } };
   }
 
-  const path = `matrix.${objectiveKey}.${scenarioKey}`;
-  const title = t(`${path}.title`);
-  const description = t(`${path}.description`);
-  const alternates = await buildServiceAlternates(
-    locale,
-    objectiveKey,
-    scenarioKey,
-  );
+  const title = t(`detail.${itemKey}.title`);
+  const description = t(`detail.${itemKey}.description`);
+  const alternates = await buildItemAlternates(locale, pillarKey, itemKey);
   const canonicalUrl = resolveCanonicalUrl(alternates);
 
   return {
     title: { absolute: title },
     description,
     keywords: [
-      t(`objectives.${objectiveKey}.title`),
-      t(`scenarios.${scenarioKey}.title`),
+      t(`pillars.${pillarKey}.title`),
+      t(`items.${itemKey}.title`),
       t("serviceDetail.metadata.keywords.webDevelopment"),
       t("serviceDetail.metadata.keywords.digitalSolutions"),
     ],
@@ -72,26 +65,26 @@ export async function generateMetadata({
 }
 
 export default async function Page({ params }: PageProps) {
-  const { service, scenario, locale } = await params;
+  const { service, item, locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Services" });
-  const objectiveKey = await resolveObjectiveKeyBySlug(service);
-  const scenarioKey = await resolveScenarioKeyBySlug(scenario);
+  const pillarKey = await resolvePillarKeyBySlug(service);
+  const itemKey = await resolveItemKeyBySlug(item);
 
-  if (
-    !objectiveKey ||
-    !scenarioKey ||
-    !isValidObjectiveScenarioCombination(objectiveKey, scenarioKey)
-  ) {
+  if (!pillarKey || !itemKey || !isValidPillarItemCombination(pillarKey, itemKey)) {
+    const legacy = resolveLegacyItemRedirect(service, item);
+    if (legacy) {
+      redirect(await getLegacyRedirectHref(locale, legacy));
+    }
     notFound();
   }
 
-  const objectiveHref = `/services/${await getObjectiveSlug(locale, objectiveKey)}`;
-  const contentPath = `matrix.${objectiveKey}.${scenarioKey}`;
+  const pillarHref = `/services/${await getPillarSlug(locale, pillarKey)}`;
+  const contentPath = `detail.${itemKey}`;
   const tContact = await getTranslations({ locale, namespace: "Contact" });
   const whatsappMessage = tContact("whatsappMessage.clientService", {
-    objective: t(`objectives.${objectiveKey}.title`),
-    scenario: t(`scenarios.${scenarioKey}.title`),
+    pillar: t(`pillars.${pillarKey}.title`),
+    item: t(`items.${itemKey}.title`),
   });
 
   return (
@@ -99,8 +92,7 @@ export default async function Page({ params }: PageProps) {
       <section className="w-full max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-24">
         <div className="max-w-4xl">
           <p className="inline-flex px-3 py-1 mb-5 text-xs font-semibold tracking-wide uppercase rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-200">
-            {t(`objectives.${objectiveKey}.title`)} ·{" "}
-            {t(`scenarios.${scenarioKey}.label`)}
+            {t(`pillars.${pillarKey}.title`)} · {t(`items.${itemKey}.label`)}
           </p>
           <h1 className="text-4xl md:text-5xl font-bold text-teal-800 dark:text-teal-300 mb-4 leading-tight">
             {t(`${contentPath}.title`)}
@@ -181,7 +173,7 @@ export default async function Page({ params }: PageProps) {
                 {t("serviceDetail.cta.primaryButton")}
               </ContactCTA>
               <Link
-                href={objectiveHref}
+                href={pillarHref}
                 locale={locale}
                 className="px-8 py-4 bg-white/20 text-white font-bold rounded-lg border-2 border-white/40 hover:bg-white/30 transition-all duration-300 text-center"
               >

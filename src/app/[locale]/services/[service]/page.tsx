@@ -4,18 +4,19 @@ import { Link } from "@/src/i18n/navigation";
 import { notFound, redirect } from "next/navigation";
 import ContactCTA from "@/src/components/layout/ContactCTA";
 import {
-  generateObjectiveStaticParams,
-  getObjectiveSlug,
-  getScenarioSlug,
+  generatePillarStaticParams,
+  getItemSlug,
+  getLegacyRedirectHref,
+  getPillarItems,
+  getPillarSlug,
   resolveLegacyServiceSlug,
-  resolveObjectiveKeyBySlug,
-  serviceScenarioKeys,
+  resolvePillarKeyBySlug,
 } from "@/src/libs/services";
 import {
-  buildObjectiveAlternates,
+  buildItemAlternates,
   buildPageOpenGraph,
   buildPageTwitter,
-  buildServiceAlternates,
+  buildPillarAlternates,
   resolveCanonicalUrl,
 } from "@/src/libs/seo";
 
@@ -24,7 +25,7 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return generateObjectiveStaticParams();
+  return generatePillarStaticParams();
 }
 
 export async function generateMetadata({
@@ -32,29 +33,29 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { service, locale } = await params;
   const t = await getTranslations({ locale, namespace: "Services" });
-  const objectiveKey = await resolveObjectiveKeyBySlug(service);
+  const pillarKey = await resolvePillarKeyBySlug(service);
 
-  if (!objectiveKey) {
-    const legacy = await resolveLegacyServiceSlug(service);
+  if (!pillarKey) {
+    const legacy = resolveLegacyServiceSlug(service);
     if (legacy) {
-      const legacyPath = `matrix.${legacy.objective}.${legacy.scenario}`;
-      const title = t(`${legacyPath}.title`);
-      const description = t(`${legacyPath}.description`);
-      const alternates = await buildServiceAlternates(
-        locale,
-        legacy.objective,
-        legacy.scenario,
-      );
+      const title = legacy.item
+        ? t(`detail.${legacy.item}.title`)
+        : t(`pillars.${legacy.pillar}.title`);
+      const description = legacy.item
+        ? t(`detail.${legacy.item}.description`)
+        : t(`pillars.${legacy.pillar}.description`);
+      const alternates = legacy.item
+        ? await buildItemAlternates(locale, legacy.pillar, legacy.item)
+        : await buildPillarAlternates(locale, legacy.pillar);
       const canonicalUrl = resolveCanonicalUrl(alternates);
 
       return {
         title: { absolute: title },
         description,
         keywords: [
-          t(`objectives.${legacy.objective}.title`),
-          t(`scenarios.${legacy.scenario}.title`),
-          t("objectivePage.metadata.keywords.webSolutions"),
-          t("objectivePage.metadata.keywords.digitalGrowth"),
+          t(`pillars.${legacy.pillar}.title`),
+          t("pillarPage.metadata.keywords.webSolutions"),
+          t("pillarPage.metadata.keywords.digitalGrowth"),
         ],
         alternates,
         openGraph: buildPageOpenGraph({
@@ -67,23 +68,23 @@ export async function generateMetadata({
       };
     }
 
-    return { title: { absolute: t("objectivePage.metadata.notFoundTitle") } };
+    return { title: { absolute: t("pillarPage.metadata.notFoundTitle") } };
   }
 
-  const title = t("objectivePage.metadata.title", {
-    objective: t(`objectives.${objectiveKey}.title`),
+  const title = t("pillarPage.metadata.title", {
+    pillar: t(`pillars.${pillarKey}.title`),
   });
-  const description = t(`objectives.${objectiveKey}.description`);
-  const alternates = await buildObjectiveAlternates(locale, objectiveKey);
+  const description = t(`pillars.${pillarKey}.description`);
+  const alternates = await buildPillarAlternates(locale, pillarKey);
   const canonicalUrl = resolveCanonicalUrl(alternates);
 
   return {
     title: { absolute: title },
     description,
     keywords: [
-      t(`objectives.${objectiveKey}.title`),
-      t("objectivePage.metadata.keywords.webSolutions"),
-      t("objectivePage.metadata.keywords.digitalGrowth"),
+      t(`pillars.${pillarKey}.title`),
+      t("pillarPage.metadata.keywords.webSolutions"),
+      t("pillarPage.metadata.keywords.digitalGrowth"),
     ],
     alternates,
     openGraph: buildPageOpenGraph({
@@ -100,31 +101,30 @@ export default async function Page({ params }: PageProps) {
   const { service, locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Services" });
-  const objectiveKey = await resolveObjectiveKeyBySlug(service);
+  const pillarKey = await resolvePillarKeyBySlug(service);
 
-  if (!objectiveKey) {
-    const legacy = await resolveLegacyServiceSlug(service);
+  if (!pillarKey) {
+    const legacy = resolveLegacyServiceSlug(service);
     if (legacy) {
-      const objectiveSlug = await getObjectiveSlug(locale, legacy.objective);
-      const scenarioSlug = await getScenarioSlug(locale, legacy.scenario);
-      redirect(`/services/${objectiveSlug}/${scenarioSlug}`);
+      redirect(await getLegacyRedirectHref(locale, legacy));
     }
     notFound();
   }
 
-  const objectiveSlug = await getObjectiveSlug(locale, objectiveKey);
+  const pillarSlug = await getPillarSlug(locale, pillarKey);
   const tContact = await getTranslations({ locale, namespace: "Contact" });
   const whatsappMessage = tContact("whatsappMessage.clientObjective", {
-    objective: t(`objectives.${objectiveKey}.title`),
+    pillar: t(`pillars.${pillarKey}.title`),
   });
-  const scenarios = await Promise.all(
-    serviceScenarioKeys.map(async (scenarioKey) => {
-      const scenarioSlug = await getScenarioSlug(locale, scenarioKey);
+  const items = await Promise.all(
+    getPillarItems(pillarKey).map(async (itemKey) => {
+      const itemSlug = await getItemSlug(locale, itemKey);
       return {
-        key: scenarioKey,
-        href: `/services/${objectiveSlug}/${scenarioSlug}`,
-        title: t(`scenarios.${scenarioKey}.title`),
-        description: t(`scenarios.${scenarioKey}.description`),
+        key: itemKey,
+        href: `/services/${pillarSlug}/${itemSlug}`,
+        title: t(`items.${itemKey}.title`),
+        description: t(`items.${itemKey}.description`),
+        label: t(`items.${itemKey}.label`),
       };
     }),
   );
@@ -134,22 +134,22 @@ export default async function Page({ params }: PageProps) {
       <section className="w-full max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-24">
         <div className="max-w-4xl">
           <h1 className="text-4xl md:text-5xl font-bold text-teal-800 dark:text-teal-300 mb-4 leading-tight">
-            {t(`objectives.${objectiveKey}.title`)}
+            {t(`pillars.${pillarKey}.title`)}
           </h1>
           <p className="text-xl text-teal-700 dark:text-teal-400 font-semibold mb-6">
-            {t(`objectives.${objectiveKey}.subtitle`)}
+            {t(`pillars.${pillarKey}.subtitle`)}
           </p>
           <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-            {t(`objectives.${objectiveKey}.description`)}
+            {t(`pillars.${pillarKey}.description`)}
           </p>
           <p className="mt-6 text-base text-gray-600 dark:text-gray-400">
-            {t("objectivePage.socialProof")}{" "}
+            {t("pillarPage.socialProof")}{" "}
             <Link
               href="/portfolio"
               locale={locale}
               className="font-semibold text-teal-700 dark:text-teal-300 underline underline-offset-2 hover:text-teal-600 dark:hover:text-teal-200"
             >
-              {t("objectivePage.socialProofLink")}
+              {t("pillarPage.socialProofLink")}
             </Link>
           </p>
         </div>
@@ -159,32 +159,32 @@ export default async function Page({ params }: PageProps) {
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="text-center mb-14">
             <h2 className="text-3xl md:text-4xl font-bold text-teal-800 dark:text-teal-300 mb-3">
-              {t("objectivePage.scenariosTitle")}
+              {t("pillarPage.itemsTitle")}
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              {t("objectivePage.scenariosSubtitle")}
+              {t("pillarPage.itemsSubtitle")}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {scenarios.map((scenario) => (
+            {items.map((item) => (
               <Link
-                key={scenario.key}
-                href={scenario.href}
+                key={item.key}
+                href={item.href}
                 locale={locale}
                 className="rounded-2xl bg-white/70 dark:bg-white/5 p-7 border border-teal-100/40 dark:border-white/10 hover:border-teal-400/50 dark:hover:border-teal-400/50 transition-all duration-300 hover:shadow-lg hover:shadow-teal-500/10"
               >
                 <p className="inline-flex px-3 py-1 mb-4 text-xs font-semibold tracking-wide uppercase rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-200">
-                  {t(`scenarios.${scenario.key}.label`)}
+                  {item.label}
                 </p>
                 <h3 className="text-2xl font-bold text-teal-800 dark:text-teal-300 mb-2">
-                  {scenario.title}
+                  {item.title}
                 </h3>
                 <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                  {scenario.description}
+                  {item.description}
                 </p>
                 <div className="flex items-center text-teal-600 dark:text-teal-300 font-semibold">
-                  {t("objectivePage.viewService")}
+                  {t("pillarPage.viewService")}
                   <span className="ml-2">→</span>
                 </div>
               </Link>
@@ -196,10 +196,10 @@ export default async function Page({ params }: PageProps) {
       <section className="w-full py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4 md:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-teal-800 dark:text-teal-300 mb-4">
-            {t("objectivePage.bottomTitle")}
+            {t("pillarPage.bottomTitle")}
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-400 mb-8">
-            {t("objectivePage.bottomDescription")}
+            {t("pillarPage.bottomDescription")}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <ContactCTA
@@ -208,14 +208,14 @@ export default async function Page({ params }: PageProps) {
               message={whatsappMessage}
               className="inline-flex px-8 py-4 bg-linear-to-r from-teal-600 to-emerald-600 dark:from-teal-700 dark:to-emerald-700 text-white font-bold rounded-lg hover:shadow-lg hover:shadow-teal-500/30 transition-all duration-300"
             >
-              {t("objectivePage.whatsappButton")}
+              {t("pillarPage.whatsappButton")}
             </ContactCTA>
             <Link
               href="/services"
               locale={locale}
               className="inline-flex px-8 py-4 bg-white/80 dark:bg-white/10 text-teal-800 dark:text-teal-200 font-bold rounded-lg border border-teal-200 dark:border-white/20 hover:bg-teal-50 dark:hover:bg-white/15 transition-all duration-300"
             >
-              {t("objectivePage.backToObjectives")}
+              {t("pillarPage.backToPillars")}
             </Link>
           </div>
         </div>

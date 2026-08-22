@@ -24,13 +24,13 @@ export async function generateMetadata({
     title: { absolute: title },
     description,
     keywords: [
+      "automatización de procesos",
       "desarrollo web",
-      "Next.js",
-      "React",
-      "SEO optimization",
-      "web design",
-      "diseño web",
-      "servicio web",
+      "infraestructura",
+      "Google Apps Script",
+      "WordPress",
+      "SEO técnico",
+      "mantenimiento web",
     ],
     alternates,
     openGraph: buildPageOpenGraph({
@@ -45,7 +45,7 @@ export async function generateMetadata({
 
 import HeroSection from "@/src/components/servicesPage/HeroSection";
 import PhraseService from "@/src/components/servicesPage/PhraseService";
-import { getObjectiveSlug, serviceCatalog } from "@/src/libs/services";
+import { getPillarSlug, serviceCatalog } from "@/src/libs/services";
 import CardService from "@/src/components/servicesPage/CardService";
 import Benefits from "@/src/components/servicesPage/Benefits";
 import { siteConfig } from "@/src/libs/constants";
@@ -64,19 +64,19 @@ export default async function page({ params }: { params: Promise<{ locale: strin
   const servicesUrl = typeof pageAlternates.canonical === "string"
     ? pageAlternates.canonical
     : pageAlternates.canonical?.toString() ?? `${siteConfig.url}/services`;
-  const objectiveCards = await Promise.all(
-    serviceCatalog.map(async (objective) => {
-      const objectiveSlug = await getObjectiveSlug(locale, objective.key);
+  const pillarCards = await Promise.all(
+    serviceCatalog.map(async (pillar) => {
+      const pillarSlug = await getPillarSlug(locale, pillar.key);
       return {
-        key: objective.key,
-        href: `/services/${objectiveSlug}`,
-        icon: objective.icon,
-        title: t(`objectives.${objective.key}.title`),
-        description: t(`objectives.${objective.key}.description`),
+        key: pillar.key,
+        href: `/services/${pillarSlug}`,
+        icon: pillar.icon,
+        title: t(`pillars.${pillar.key}.title`),
+        description: t(`pillars.${pillar.key}.description`),
       };
     }),
   );
-  const serviceTypes = objectiveCards.map((objective) => objective.title);
+  const serviceTypes = pillarCards.map((pillar) => pillar.title);
 
   return (
     <>
@@ -114,13 +114,13 @@ export default async function page({ params }: { params: Promise<{ locale: strin
             {t("page.cardsTitle")}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-center items-stretch">
-            {objectiveCards.map((objective) => (
+            {pillarCards.map((pillar) => (
               <CardService
-                key={objective.key}
-                href={objective.href}
-                icon={objective.icon}
-                title={objective.title}
-                description={objective.description}
+                key={pillar.key}
+                href={pillar.href}
+                icon={pillar.icon}
+                title={pillar.title}
+                description={pillar.description}
               />
             ))}
           </div>

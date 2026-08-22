@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Script from "next/script";
-import { getObjectiveSlug, serviceCatalog } from "@/src/libs/services";
+import { getPillarSlug, serviceCatalog } from "@/src/libs/services";
 import {
   buildPageAlternates,
   buildPageOpenGraph,
@@ -76,15 +76,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const whatsappMessage = tContact("whatsappMessage.clientGeneric", {
     page: "Home",
   });
-  const objectiveCards = await Promise.all(
-    serviceCatalog.map(async (objective) => {
-      const objectiveSlug = await getObjectiveSlug(locale, objective.key);
+  const pillarCards = await Promise.all(
+    serviceCatalog.map(async (pillar) => {
+      const pillarSlug = await getPillarSlug(locale, pillar.key);
       return {
-        key: objective.key,
-        href: `/services/${objectiveSlug}`,
-        icon: objective.icon,
-        title: tServices(`objectives.${objective.key}.title`),
-        description: tServices(`objectives.${objective.key}.description`),
+        key: pillar.key,
+        href: `/services/${pillarSlug}`,
+        icon: pillar.icon,
+        title: tServices(`pillars.${pillar.key}.title`),
+        description: tServices(`pillars.${pillar.key}.description`),
       };
     }),
   );
@@ -269,8 +269,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {objectiveCards.map((service) => {
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {pillarCards.map((service) => {
             return (
               <Link
                 key={service.key}

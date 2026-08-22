@@ -91,26 +91,26 @@ export default function Footer() {
             <ul className="space-y-3 text-base font-bold text-chrome-muted">
               <li>
                 <Link
-                  href={`/services/${tServices("objectives.presenciaImpacto.slug")}`}
+                  href={`/services/${tServices("pillars.automatizacionInterna.slug")}`}
                   className="hover:text-white transition-colors"
                 >
-                  {t("services.webDesign")}
+                  {t("services.automation")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href={`/services/${tServices("objectives.presenciaImpacto.slug")}/${tServices("scenarios.existingProject.slug")}`}
+                  href={`/services/${tServices("pillars.desarrolloWeb.slug")}`}
                   className="hover:text-white transition-colors"
                 >
-                  {t("services.seo")}
+                  {t("services.web")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href={`/services/${tServices("objectives.automatizacionInterna.slug")}`}
+                  href={`/services/${tServices("pillars.infraestructura.slug")}`}
                   className="hover:text-white transition-colors"
                 >
-                  {t("services.customSoftware")}
+                  {t("services.infrastructure")}
                 </Link>
               </li>
             </ul>

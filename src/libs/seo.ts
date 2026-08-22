@@ -3,10 +3,10 @@ import { getPathname } from "@/src/i18n/navigation";
 import { routing } from "@/src/i18n/routing";
 import { siteConfig } from "@/src/libs/constants";
 import {
-  type ServiceObjectiveKey,
-  type ServiceScenarioKey,
-  getObjectiveSlug,
-  getScenarioSlug,
+  type ServiceItemKey,
+  type ServicePillarKey,
+  getItemSlug,
+  getPillarSlug,
 } from "@/src/libs/services";
 
 type Href = Parameters<typeof getPathname>[0]["href"];
@@ -42,15 +42,15 @@ export function buildPageAlternates(
   };
 }
 
-export async function buildObjectiveLanguageAlternates(
-  objectiveKey: ServiceObjectiveKey,
+export async function buildPillarLanguageAlternates(
+  pillarKey: ServicePillarKey,
 ): Promise<Record<string, string>> {
   const languages: Record<string, string> = {};
 
   for (const locale of routing.locales) {
-    const objectiveSlug = await getObjectiveSlug(locale, objectiveKey);
+    const pillarSlug = await getPillarSlug(locale, pillarKey);
     languages[locale] = absoluteUrl(
-      getPathname({ locale, href: `/services/${objectiveSlug}` }),
+      getPathname({ locale, href: `/services/${pillarSlug}` }),
     );
   }
 
@@ -59,11 +59,11 @@ export async function buildObjectiveLanguageAlternates(
   return languages;
 }
 
-export async function buildObjectiveAlternates(
+export async function buildPillarAlternates(
   locale: string,
-  objectiveKey: ServiceObjectiveKey,
+  pillarKey: ServicePillarKey,
 ): Promise<NonNullable<Metadata["alternates"]>> {
-  const languages = await buildObjectiveLanguageAlternates(objectiveKey);
+  const languages = await buildPillarLanguageAlternates(pillarKey);
 
   return {
     canonical: languages[locale] ?? languages[routing.defaultLocale],
@@ -71,19 +71,19 @@ export async function buildObjectiveAlternates(
   };
 }
 
-export async function buildServiceLanguageAlternates(
-  objectiveKey: ServiceObjectiveKey,
-  scenarioKey: ServiceScenarioKey,
+export async function buildItemLanguageAlternates(
+  pillarKey: ServicePillarKey,
+  itemKey: ServiceItemKey,
 ): Promise<Record<string, string>> {
   const languages: Record<string, string> = {};
 
   for (const locale of routing.locales) {
-    const objectiveSlug = await getObjectiveSlug(locale, objectiveKey);
-    const scenarioSlug = await getScenarioSlug(locale, scenarioKey);
+    const pillarSlug = await getPillarSlug(locale, pillarKey);
+    const itemSlug = await getItemSlug(locale, itemKey);
     languages[locale] = absoluteUrl(
       getPathname({
         locale,
-        href: `/services/${objectiveSlug}/${scenarioSlug}`,
+        href: `/services/${pillarSlug}/${itemSlug}`,
       }),
     );
   }
@@ -93,12 +93,12 @@ export async function buildServiceLanguageAlternates(
   return languages;
 }
 
-export async function buildServiceAlternates(
+export async function buildItemAlternates(
   locale: string,
-  objectiveKey: ServiceObjectiveKey,
-  scenarioKey: ServiceScenarioKey,
+  pillarKey: ServicePillarKey,
+  itemKey: ServiceItemKey,
 ): Promise<NonNullable<Metadata["alternates"]>> {
-  const languages = await buildServiceLanguageAlternates(objectiveKey, scenarioKey);
+  const languages = await buildItemLanguageAlternates(pillarKey, itemKey);
 
   return {
     canonical: languages[locale] ?? languages[routing.defaultLocale],

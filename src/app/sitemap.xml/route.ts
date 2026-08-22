@@ -1,13 +1,13 @@
 import { routing } from "@/src/i18n/routing";
 import { sitemapLastModified } from "@/src/libs/constants";
 import {
+  buildItemLanguageAlternates,
   buildLanguageAlternates,
-  buildObjectiveLanguageAlternates,
-  buildServiceLanguageAlternates,
+  buildPillarLanguageAlternates,
 } from "@/src/libs/seo";
 import {
   getServiceCombinations,
-  serviceObjectiveKeys,
+  servicePillarKeys,
 } from "@/src/libs/services";
 
 function escapeXml(value: string): string {
@@ -55,15 +55,15 @@ export async function GET() {
   const servicesAlternates = buildLanguageAlternates("/services");
   const portfolioAlternates = buildLanguageAlternates("/portfolio");
   const curriculumAlternates = buildLanguageAlternates("/curriculum");
-  const objectiveEntries = await Promise.all(
-    serviceObjectiveKeys.map(async (objectiveKey) => ({
-      key: objectiveKey,
-      alternates: await buildObjectiveLanguageAlternates(objectiveKey),
+  const pillarEntries = await Promise.all(
+    servicePillarKeys.map(async (pillarKey) => ({
+      key: pillarKey,
+      alternates: await buildPillarLanguageAlternates(pillarKey),
     })),
   );
-  const serviceEntries = await Promise.all(
-    getServiceCombinations().map(async ({ objective, scenario }) => ({
-      alternates: await buildServiceLanguageAlternates(objective, scenario),
+  const itemEntries = await Promise.all(
+    getServiceCombinations().map(async ({ pillar, item }) => ({
+      alternates: await buildItemLanguageAlternates(pillar, item),
     })),
   );
 
@@ -125,29 +125,29 @@ export async function GET() {
     }
   }
 
-  for (const objective of objectiveEntries) {
+  for (const pillar of pillarEntries) {
     for (const locale of routing.locales) {
       sitemapParts.push(
         buildUrlEntry({
-          url: objective.alternates[locale],
-          lastMod: sitemapLastModified.serviceObjectives,
+          url: pillar.alternates[locale],
+          lastMod: sitemapLastModified.servicePillars,
           changefreq: "monthly",
           priority: "0.8",
-          languages: objective.alternates,
+          languages: pillar.alternates,
         }),
       );
     }
   }
 
-  for (const service of serviceEntries) {
+  for (const item of itemEntries) {
     for (const locale of routing.locales) {
       sitemapParts.push(
         buildUrlEntry({
-          url: service.alternates[locale],
-          lastMod: sitemapLastModified.serviceScenarios,
+          url: item.alternates[locale],
+          lastMod: sitemapLastModified.serviceItems,
           changefreq: "monthly",
           priority: "0.7",
-          languages: service.alternates,
+          languages: item.alternates,
         }),
       );
     }

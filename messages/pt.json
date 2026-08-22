@@ -4,9 +4,9 @@
     "description": "Desenvolvimento, otimização e design de sites profissionais para elevar sua presença digital.",
     "hero": {
       "location": "Colômbia (Atendimento Global)",
-      "title": "Desenvolvimento web na Colômbia para potencializar sua presença digital",
-      "subtitle": "Como desenvolvedor web freelance na Colômbia, ofereço soluções de primeira classe para empresas prontas para crescer online com desenvolvimento e otimização web especializada.",
-      "body": "Foco em desenvolvimento web na Colômbia que potencializa sua presença digital: ofertas mais claras, páginas mais rápidas e otimização técnica para que clientes globais encontrem e confiem em você.",
+      "title": "Automação, web e infraestrutura desde a Colômbia",
+      "subtitle": "Analista técnico e desenvolvedor: processos internos, sites que vendem e sistemas que dá para manter.",
+      "body": "Três linhas claras: automatizar a operação do time, construir a web para o cliente final e deixar servidores, retenção e SEO técnico em ordem.",
       "imageAlt": "Desenvolvedor web freelance na Colômbia — espaço de trabalho danidevcol",
       "cta": "Comece um projeto",
       "ctaSecondary": "Explorar Serviços",
@@ -43,7 +43,7 @@
     },
     "services": {
       "title": "Meus Servicios",
-      "subtitle": "Soluções completas para sua transformação digital"
+      "subtitle": "Automação B2B, desenvolvimento web para negócios e infraestrutura."
     },
     "stats": {
       "title": "Números que Falam",
@@ -54,18 +54,18 @@
     },
     "process": {
       "title": "Como eu trabalho",
-      "subtitle": "Um caminho claro do diagnóstico até um site que posiciona, carrega rápido e converte.",
+      "subtitle": "Diagnóstico, implementação e operação: projeto, retenção ou um protótipo delimitado.",
       "step1": {
         "title": "Diagnóstico",
-        "description": "Audito seu site atual ou o briefing, definimos o objetivo de negócio e traço o caminho mais rápido para uma presença digital sólida, sem complexidade desnecessária."
+        "description": "Mapeio o processo, o site ou o ambiente. Se o usuário é o seu time, vamos para automação. Se é o cliente, para web. Se já publicou, para infraestrutura."
       },
       "step2": {
-        "title": "Criar ou redesenhar",
-        "description": "Implemento desenvolvimento web na Colômbia com Next.js: arquitetura limpa, interface responsiva e desempenho desde o primeiro commit."
+        "title": "Implementação",
+        "description": "Construo ou integro com o stack que o processo pede: Apps Script, Next.js, WordPress/PHP, Laravel, gateways, cPanel ou Vercel."
       },
       "step3": {
-        "title": "SEO e entrega",
-        "description": "Otimização técnica, medição e um handoff documentado para que sua equipe possa operar, publicar e continuar melhorando após o lançamento."
+        "title": "Operação",
+        "description": "Handoff documentado e, se precisar, retenção mensal: patches, backups e SEO técnico local para não degradar."
       }
     },
     "faq": {
@@ -73,19 +73,19 @@
       "items": [
         {
           "question": "Quanto tempo leva um projeto típico?",
-          "answer": "Um site de presença costuma ficar pronto em duas a quatro semanas. Redesigns, migrações de conteúdo e ecommerce levam mais tempo conforme o escopo, as integrações e os ciclos de revisão."
+          "answer": "Um site ou um fluxo de Workspace costuma sair em duas a quatro semanas. Plataformas internas, documental ISO e retenção se delimitam por escopo. Um diagnóstico de IA é um protótipo com data de fechamento."
         },
         {
           "question": "Qual stack tecnológica você usa?",
-          "answer": "Next.js, React, TypeScript e Tailwind são a base por velocidade e SEO. Adiciono CMS, Shopify ou APIs sob medida só quando servem ao objetivo de negócio."
+          "answer": "Apps Script e Google Workspace para fluxos; Next.js, WordPress/PHP ou Laravel conforme o usuário for interno ou o cliente final; cPanel ou Vercel para produção. Gateways são integração, não uma loja genérica."
         },
         {
           "question": "Você trabalha em vários idiomas?",
-          "answer": "Sim. Faço desenvolvimento web na Colômbia com sites em espanhol, inglês e português, com SEO por idioma para que sua presença digital viaje com você."
+          "answer": "Sim. Sites e documentação em espanhol, inglês e português, com SEO por idioma quando o canal é público."
         },
         {
-          "question": "Devo redesenhar meu site ou começar do zero?",
-          "answer": "Se o site atual converte, mas é lento ou difícil de editar, otimizamos. Se a arquitetura bloqueia SEO, desempenho ou crescimento, reconstruir costuma ser mais barato no médio prazo."
+          "question": "É um projeto, uma retenção ou um diagnóstico?",
+          "answer": "O site, a plataforma interna e as integrações são projeto. Servidores, patches e GBP são retenção mensal. IA é um diagnóstico com protótipo delimitado, não um produto fechado."
         },
         {
           "question": "Você trabalha com clientes fora da Colômbia?",
@@ -94,8 +94,8 @@
       ]
     },
     "cta": {
-      "title": "Pronto para transformar sua presença digital?",
-      "subtitle": "Deixe-me ajudá-lo a llevar seu negócio para o próximo nível",
+      "title": "Pronto para ordenar operação, web ou infraestrutura?",
+      "subtitle": "Me conte se o usuário é o seu time, o seu cliente ou um sistema que já está no ar.",
       "button": "Vamos falar do seu projeto"
     },
     "footer": {
@@ -109,93 +109,135 @@
       "title": "Por que trabalhar comigo?",
       "items": {
         "custom": {
-          "title": "Foco no objetivo",
-          "description": "Primeiro definimos o resultado de negócio e depois escolhemos a tecnologia certa."
+          "title": "Três linhas claras",
+          "description": "Automação interna, web para o cliente final e infraestrutura. Você escolhe a capacidade, não um stack genérico."
         },
         "innovation": {
           "title": "Tecnologia com propósito",
-          "description": "Uso stacks modernas quando realmente melhoram velocidade, manutenção e crescimento."
+          "description": "Uso Apps Script, Next.js, WordPress, Laravel ou Vercel/cPanel só quando resolvem o processo de verdade."
         },
         "support": {
           "title": "Acompanhamento contínuo",
-          "description": "A entrega inclui processos claros para seu time operar e evoluir com segurança."
+          "description": "Projeto, retenção ou diagnóstico: deixo processos claros para você operar sem depender de mim em cada mudança."
         }
       }
     },
     "hero": {
-      "titlePrefix": "Desenvolvimento web focado em",
-      "titleHighlight": "resultados para empresas",
-      "description": "Escolha seu objetivo e siga o caminho certo: projeto novo ou melhoria do que já existe.",
+      "titlePrefix": "Serviços técnicos para",
+      "titleHighlight": "operar, vender e manter",
+      "description": "Três linhas: automação B2B, desenvolvimento web para negócios e infraestrutura. Escolha a capacidade e depois o serviço concreto.",
       "primaryButton": "Quero uma proposta",
-      "secondaryButton": "Ver estrutura de serviços",
+      "secondaryButton": "Ver as três linhas",
       "portfolioLink": "Ver casos reais"
     },
     "page": {
-      "cardsTitle": "Escolha seu objetivo principal",
-      "highlight": "Estrutura em 2 níveis: primeiro o objetivo, depois a situação atual do projeto.",
+      "cardsTitle": "Escolha sua linha de trabalho",
+      "highlight": "Primeiro a capacidade que você precisa. Depois o serviço concreto: fluxos, web, pagamentos, servidores ou retenção.",
       "cta": {
-        "title": "Ainda com dúvida sobre o melhor caminho?",
-        "description": "Definimos juntos a rota mais rentável considerando prazo, orçamento e estágio atual.",
+        "title": "Não sabe qual linha escolher?",
+        "description": "Se o usuário é o seu time, vamos para automação. Se é o cliente, para web. Se o site já existe, para infraestrutura.",
         "button": "Fale comigo no WhatsApp"
       }
     },
-    "objectivePage": {
+    "pillarPage": {
       "metadata": {
-        "notFoundTitle": "Objetivo não encontrado",
-        "title": "{objective} | Serviços",
+        "notFoundTitle": "Linha não encontrada",
+        "title": "{pillar} | Serviços",
         "keywords": {
           "webSolutions": "soluções web",
-          "digitalGrowth": "crescimento digital"
+          "digitalGrowth": "automação e operação digital"
         }
       },
-      "scenariosTitle": "Selecione sua situação atual",
-      "scenariosSubtitle": "Cada objetivo possui uma rota para projetos novos e outra para projetos existentes.",
+      "itemsTitle": "Serviços desta linha",
+      "itemsSubtitle": "Cada item é um entregável concreto, não uma rota genérica de “do zero ou existente”.",
       "viewService": "Ver serviço detalhado",
-      "socialProof": "Resultados semelhantes a projetos como Servicrep, Somos Criteria e Oasix.",
+      "socialProof": "Resultados semelhantes a projetos como Servicrep, CertiXion, Somos Criteria e Oasix.",
       "socialProofLink": "Ver portfólio",
       "bottomTitle": "Prefere falar primeiro?",
-      "bottomDescription": "Se ainda não sabe qual rota escolher, fale comigo no WhatsApp e eu te oriento.",
+      "bottomDescription": "Se ainda não sabe qual serviço encaixa, fale comigo no WhatsApp e eu te oriento.",
       "whatsappButton": "Fale comigo no WhatsApp",
-      "backToObjectives": "Voltar aos objetivos"
+      "backToPillars": "Voltar às linhas de serviço"
     },
-    "objectives": {
-      "presenciaImpacto": {
-        "slug": "presenca-impacto",
-        "title": "Só quero ser visto (Presença e Impacto)",
-        "subtitle": "Entrar no ar rápido para captar leads e apresentar seu serviço com clareza.",
-        "description": "Ideal para negócios que precisam de visibilidade e credibilidade sem complexidade desnecessária."
-      },
-      "autogestionContenido": {
-        "slug": "autogestao-conteudo",
-        "title": "Preciso gerenciar meu conteúdo",
-        "subtitle": "Publicar e atualizar sem depender de um programador para tudo.",
-        "description": "Perfeito para catálogos, blogs e sites com conteúdo dinâmico e atualizações frequentes."
-      },
-      "ecommerce": {
-        "slug": "ecommerce",
-        "title": "Quero vender produtos 24/7",
-        "subtitle": "Receber pagamentos online, gerenciar pedidos e melhorar a conversão.",
-        "description": "Foco total em estabilidade, conversão e operação para lojas que querem crescer com consistência."
-      },
+    "pillars": {
       "automatizacionInterna": {
         "slug": "automacao-interna",
-        "title": "Faço tudo manualmente e virou caos",
-        "subtitle": "Automatize processos e recupere horas de trabalho do time.",
-        "description": "Para equipes que ainda dependem de planilhas e tarefas repetitivas sem indicadores confiáveis."
+        "title": "Automação interna",
+        "subtitle": "Seu time vive em planilha, WhatsApp e copiar-colar.",
+        "description": "Fluxos no Google Workspace, plataformas de operação e documental ISO para recuperar horas e decidir com métricas."
+      },
+      "desarrolloWeb": {
+        "slug": "desenvolvimento-web",
+        "title": "Desenvolvimento web",
+        "subtitle": "Você precisa de um site ou catálogo que venda e que o time consiga operar.",
+        "description": "Sites sob medida, WordPress, gateways de pagamento e performance para o cliente final comprar ou entrar em contato."
+      },
+      "infraestructura": {
+        "slug": "infraestrutura",
+        "title": "Infraestrutura e manutenção",
+        "subtitle": "O site já existe; você quer que não caia e que o Google o leia.",
+        "description": "Servidores, retenção mensal e SEO técnico local para operar com calma depois do lançamento."
       }
     },
-    "scenarios": {
-      "fromScratch": {
-        "slug": "do-zero",
-        "label": "Do zero",
-        "title": "Criar do zero",
-        "description": "Desenhamos a solução desde o início com arquitetura limpa e metas claras."
+    "items": {
+      "googleWorkspace": {
+        "slug": "google-workspace",
+        "label": "Fluxos",
+        "title": "Google Workspace e Apps Script",
+        "description": "Automatizo Planilhas, formulários, e-mail e dashboards para cortar trabalho manual."
       },
-      "existingProject": {
-        "slug": "projeto-existente",
-        "label": "Projeto existente",
-        "title": "Otimizar o que já existe",
-        "description": "Auditamos seu projeto atual e corrigimos gargalos para atingir padrão moderno."
+      "plataformasOperacion": {
+        "slug": "plataformas-operacao",
+        "label": "Software interno",
+        "title": "Plataformas de operação",
+        "description": "Apps, formulários com validação e dashboards em tempo real com Next.js ou Laravel."
+      },
+      "gestionDocumental": {
+        "slug": "gestao-documental-iso",
+        "label": "Qualidade",
+        "title": "Gestão documental ISO",
+        "description": "Sistemas online e arquitetura de dados orientados a conformidade de qualidade."
+      },
+      "consultoriaIa": {
+        "slug": "consultoria-ia",
+        "label": "Diagnóstico",
+        "title": "Consultoria e implementação de IA",
+        "description": "Protótipo delimitado para um processo concreto, não um chatbot genérico."
+      },
+      "webPersonalizada": {
+        "slug": "web-personalizada",
+        "label": "Web sob medida",
+        "title": "Web custom e WordPress",
+        "description": "Plataformas, catálogos (incluindo imobiliário) e temas ou plugins PHP do zero."
+      },
+      "pasarelasPago": {
+        "slug": "gateways-pagamento",
+        "label": "Integração",
+        "title": "Gateways de pagamento",
+        "description": "Cobrança no site ou no sistema interno: preparação técnica do gateway, não uma loja genérica."
+      },
+      "performanceWeb": {
+        "slug": "performance-web",
+        "label": "Desempenho",
+        "title": "Performance e ecommerce",
+        "description": "Velocidade, estrutura e conversão. Search Console e GBP ficam na infraestrutura."
+      },
+      "servidoresCloud": {
+        "slug": "servidores-cloud",
+        "label": "Cloud",
+        "title": "Servidores e cloud",
+        "description": "Configuração, migração e produção em cPanel ou Vercel."
+      },
+      "retencionMensual": {
+        "slug": "retencao-mensal",
+        "label": "Retenção",
+        "title": "Manutenção contínua",
+        "description": "Pacote mensal: patches, backups, segurança e suporte ao sistema."
+      },
+      "seoTecnicoLocal": {
+        "slug": "seo-tecnico-local",
+        "label": "SEO local",
+        "title": "SEO técnico e local",
+        "description": "Search Console, sitemaps e Google Business Profile para o Google ler você e te encontrarem perto."
       }
     },
     "serviceDetail": {
@@ -211,117 +253,125 @@
         "solution": "Solução",
         "implementation": "Implementação"
       },
-      "socialProof": "Resultados semelhantes a projetos como Servicrep, Somos Criteria e Oasix.",
+      "socialProof": "Resultados semelhantes a projetos como Servicrep, CertiXion, Somos Criteria e Oasix.",
       "socialProofLink": "Ver portfólio",
-      "hookTitle": "O que você ganha com essa rota?",
+      "hookTitle": "O que você ganha com este serviço?",
       "cta": {
         "primaryButton": "Fale comigo no WhatsApp",
-        "secondaryButton": "Voltar ao objetivo"
+        "secondaryButton": "Voltar à linha"
       }
     },
-    "matrix": {
-      "presenciaImpacto": {
-        "fromScratch": {
-          "title": "Site de presença rápida com Next.js + Vercel",
-          "subtitle": "Landing page ou site institucional sem backend complexo.",
-          "description": "Construo um site muito rápido para captar leads e apresentar seu serviço com base sólida de SEO.",
-          "longDescription": "Se sua prioridade é entrar no ar rápido e parecer profissional, essa rota entrega uma web leve, moderna e pronta para posicionar desde o início.",
-          "problem": "Você precisa de presença digital imediata sem um sistema pesado e caro de manter.",
-          "solution": "Implementação em Next.js com deploy em Vercel, otimizada para velocidade e SEO técnico.",
-          "implementation": "Landing pages, sites institucionais, cardápios QR e conexão inicial com Search Console e Google Maps.",
-          "hook": "Seu negócio fica visível com uma web que carrega em milissegundos e transmite confiança.",
-          "cta": "Quero meu site rápido"
-        },
-        "existingProject": {
-          "title": "Resgate e otimização de site existente",
-          "subtitle": "Refatoração de design, performance e SEO técnico.",
-          "description": "Transformo seu site atual em uma base clara, rápida e orientada à conversão.",
-          "longDescription": "Se seu site está lento, desatualizado ou confuso, essa rota foca nas melhorias de maior impacto comercial sem reconstruir tudo.",
-          "problem": "Seu site perde clientes por experiência ruim, baixa velocidade ou erros técnicos.",
-          "solution": "Auditoria completa, ajuste de UI/UX, correções de SEO técnico e melhora de Core Web Vitals.",
-          "implementation": "Atuação em Wix, HTML legado ou construtores pesados com melhorias por etapas.",
-          "hook": "Sem jogar fora seu projeto atual, você ganha desempenho, clareza e melhor base para ranquear.",
-          "cta": "Quero melhorar meu site"
-        }
+    "detail": {
+      "googleWorkspace": {
+        "title": "Automação com Google Workspace",
+        "subtitle": "Planilhas, formulários, e-mail e dashboards que se conversam.",
+        "description": "Crio fluxos em Apps Script para reduzir copiar-colar entre Planilhas, Forms, Gmail e relatórios.",
+        "longDescription": "Se a operação já vive no Google, você não precisa de um ERP no primeiro dia. Conecto o que vocês já usam e deixo regras, validação e painéis que o time entende.",
+        "problem": "O time perde horas movendo dados entre planilhas, e-mails e formulários sem um dono claro do processo.",
+        "solution": "Fluxos automatizados no Workspace: gatilhos, validação e dashboards alimentados pela mesma fonte.",
+        "implementation": "Mapeamento do processo, scripts em Apps Script, permissões por pasta/planilha e um painel de exceções. Mesma linha de trabalho da Servicrep.",
+        "hook": "O ritual diário vira um clique ou um horário, com menos erro humano.",
+        "cta": "Quero automatizar o Workspace"
       },
-      "autogestionContenido": {
-        "fromScratch": {
-          "title": "Site autogerenciável criado do zero",
-          "subtitle": "WordPress limpo ou Next.js dinâmico com painel sob medida.",
-          "description": "Você recebe um painel simples para publicar conteúdo sem quebrar layout ou estrutura.",
-          "longDescription": "Ideal para imobiliárias, catálogos e blogs com atualização frequente e necessidade de autonomia total.",
-          "problem": "Cada atualização depende de suporte técnico e atrasa sua operação.",
-          "solution": "Implemento CMS estruturado com fluxo editorial seguro e fácil de usar.",
-          "implementation": "Modelagem de conteúdo, configuração de painel, templates estáveis e indexação automática.",
-          "hook": "Seu time publica em minutos e cada novo conteúdo já nasce preparado para SEO.",
-          "cta": "Quero autogestão real"
-        },
-        "existingProject": {
-          "title": "Limpeza e reorganização de CMS existente",
-          "subtitle": "Corrigir WordPress caótico ou migrar quando necessário.",
-          "description": "Converto um painel difícil em uma ferramenta prática para seu time.",
-          "longDescription": "Quando o WordPress vira uma soma de plugins sem controle, qualquer mudança é arriscada. Essa rota recupera estabilidade e produtividade.",
-          "problem": "Atualizar conteúdo está lento, instável e dependente de conhecimento técnico avançado.",
-          "solution": "Limpeza técnica, otimização de banco, reorganização de painel com ACF e plano de migração.",
-          "implementation": "Remoção de dependências desnecessárias, padronização de estrutura e documentação de operação.",
-          "hook": "Seu CMS deixa de ser um bloqueio e passa a apoiar crescimento e comunicação do negócio.",
-          "cta": "Quero organizar meu CMS"
-        }
+      "plataformasOperacion": {
+        "title": "Plataformas de operação interna",
+        "subtitle": "Apps e dashboards para o time, não para o visitante.",
+        "description": "Desenvolvo formulários com validação estrita e métricas em tempo real ligando Next.js ou Laravel ao seu banco.",
+        "longDescription": "Quando planilha e WhatsApp não escalam mais, o time precisa de um sistema central: captura limpa, papéis e relatórios. O usuário é interno; o cliente final não entra aqui.",
+        "problem": "As decisões saem de dados soltos e cada área tem a sua versão da verdade.",
+        "solution": "Um aplicativo interno alinhado ao fluxo real: módulos, permissões e painéis que o time usa todo dia.",
+        "implementation": "Protótipo rápido, formulários com validação, dashboards Next.js/Laravel e conexão com o banco atual. Referência: operação e métricas no estilo Servicrep.",
+        "hook": "O time para de caçar arquivos e passa a operar em um único sistema mensurável.",
+        "cta": "Quero uma plataforma interna"
       },
-      "ecommerce": {
-        "fromScratch": {
-          "title": "Loja Shopify criada do zero",
-          "subtitle": "Ecommerce pronto para vender com foco em conversão.",
-          "description": "Monto sua loja Shopify com catálogo bem estruturado, checkout claro e métricas desde o início.",
-          "longDescription": "Se você está começando no ecommerce, essa rota acelera seu lançamento com infraestrutura confiável e preparada para escalar.",
-          "problem": "Você precisa vender online 24/7 sem dor com servidor e manutenção.",
-          "solution": "Implementação completa em Shopify com pagamentos, frete, catálogo e analytics.",
-          "implementation": "Configuração da loja, otimização de páginas de produto e integração com ferramentas Google.",
-          "hook": "Você foca em vender e operar; eu deixo a base técnica estável e escalável.",
-          "cta": "Quero lançar minha loja"
-        },
-        "existingProject": {
-          "title": "Otimização ou migração do ecommerce atual",
-          "subtitle": "Recuperar vendas no Shopify ou migrar de plataformas instáveis.",
-          "description": "Reduzo fricção no checkout e melhoro performance para diminuir abandono de carrinho.",
-          "longDescription": "Se sua loja cai, está lenta ou perde clientes no pagamento, essa rota corrige os pontos críticos da operação comercial.",
-          "problem": "Você perde receita por falhas técnicas, baixa velocidade e fluxo de compra confuso.",
-          "solution": "Otimização de Shopify, integração de pagamentos locais e migração controlada de WooCommerce/PrestaShop.",
-          "implementation": "Auditoria de conversão, simplificação de checkout, revisão de apps e melhorias de velocidade.",
-          "hook": "Com menos fricção e mais estabilidade, seu tráfego atual converte melhor.",
-          "cta": "Quero otimizar minha loja"
-        }
+      "gestionDocumental": {
+        "title": "Gestão documental e qualidade",
+        "subtitle": "Documentos vivos orientados à ISO 9001.",
+        "description": "Desenho o sistema documental online e a arquitetura de dados para auditorias e controle de qualidade.",
+        "longDescription": "A norma não se cumpre com uma pasta bagunçada. Estruturo versionamento, rastreabilidade e acesso para a auditoria não virar um incêndio.",
+        "problem": "Os documentos de qualidade estão em drives soltos e ninguém sabe qual é a versão vigente.",
+        "solution": "Arquitetura documental online com papéis, histórico e evidência pronta para auditoria.",
+        "implementation": "Mapa documental, fluxos de aprovação e um sistema web (como na CertiXion / ISO) ligado ao armazenamento na nuvem.",
+        "hook": "A auditoria deixa de ser um zip de última hora e vira um processo que já está no sistema.",
+        "cta": "Quero organizar meu documental"
       },
-      "automatizacionInterna": {
-        "fromScratch": {
-          "title": "Software interno sob medida do zero",
-          "subtitle": "Automatize processos e elimine tarefas manuais repetitivas.",
-          "description": "Desenvolvo sistemas internos alinhados ao fluxo real da sua operação.",
-          "longDescription": "Quando a rotina depende de planilhas e mensagens soltas, o crescimento trava. Essa rota cria uma base central com rastreabilidade e controle.",
-          "problem": "Seu time perde horas em tarefas manuais e sem métricas confiáveis.",
-          "solution": "Construção de módulos sob medida com foco em produtividade e controle operacional.",
-          "implementation": "Prototipagem rápida, painéis por papel e relatórios principais para o dia a dia.",
-          "hook": "O que hoje leva horas passa a ser executado em minutos com padrão e previsibilidade.",
-          "cta": "Quero automatizar minha operação"
-        },
-        "existingProject": {
-          "title": "Integração e evolução de sistemas existentes",
-          "subtitle": "Conectar ferramentas atuais sem trocar tudo de uma vez.",
-          "description": "Adiciono automações ao seu stack atual para reduzir retrabalho e erros manuais.",
-          "longDescription": "Se você já usa ERP, faturamento ou software interno, essa rota aproveita o investimento atual e evolui por fases.",
-          "problem": "Seus sistemas não conversam e a equipe duplica tarefas em várias ferramentas.",
-          "solution": "Integrações por API, refatoração de módulos críticos e substituição progressiva do legado.",
-          "implementation": "Mapeamento de processos, desenho de fluxos automáticos e implantação faseada com baixo risco.",
-          "hook": "Sem migração traumática, sua operação ganha velocidade, controle e menos erro humano.",
-          "cta": "Quero integrar meus sistemas"
-        }
+      "consultoriaIa": {
+        "title": "Diagnóstico e implementação de IA",
+        "subtitle": "Um processo concreto, não um chatbot genérico.",
+        "description": "Protótipo delimitado: modelo local ou ferramenta assistida para atendimento ou processamento de dados.",
+        "longDescription": "Não vendo “IA para tudo”. Escolhemos um gargalo, prototipamos com escopo fechado e medimos se vale escalar. É diagnóstico e implementação, não um produto fechado.",
+        "problem": "Você quer testar IA no negócio, mas não sabe qual processo vale a pena nem como evitar um piloto eterno.",
+        "solution": "Um workshop de diagnóstico mais um protótipo com critério de sucesso e limite de escopo.",
+        "implementation": "Seleção do processo, protótipo com ferramentas assistidas ou modelos locais, e uma recomendação de seguir ou parar.",
+        "hook": "Você sai com um experimento mensurável, não com mais uma assinatura que ninguém usa.",
+        "cta": "Quero um diagnóstico de IA"
+      },
+      "webPersonalizada": {
+        "title": "Web sob medida e WordPress",
+        "subtitle": "Para o cliente final: catálogo, marca e operação de conteúdo.",
+        "description": "Plataformas custom, catálogos (incluindo imobiliário) e temas ou plugins PHP do zero.",
+        "longDescription": "Se o visitante é quem compra ou entra em contato, construo o site em Next.js ou WordPress conforme o nível de autogestão. Inclui catálogos vivos e CMS usável.",
+        "problem": "Sua oferta não se entende online ou cada mudança de conteúdo depende de um programador.",
+        "solution": "Um site ou catálogo sob medida, com painel claro se o time publica com frequência.",
+        "implementation": "Next.js ou WordPress (temas/plugins PHP), estrutura de conteúdo e handoff documentado. Mesma linha da Criteria, Oasix e catálogos imobiliários.",
+        "hook": "Você fica com um site que vende ou captura leads e que o time consegue operar.",
+        "cta": "Quero meu site sob medida"
+      },
+      "pasarelasPago": {
+        "title": "Integração de gateways de pagamento",
+        "subtitle": "Add-on técnico: cobrar no site ou no sistema interno.",
+        "description": "Preparo e integro o gateway para ecommerce ou venda de serviços. Não é “montar uma loja genérica”.",
+        "longDescription": "Se você já tem (ou vamos ter) site ou plataforma, conecto a cobrança: gateway local, webhooks e o fluxo de confirmação. Complementa a web ou a operação interna.",
+        "problem": "Você quer cobrar online e o checkout ou a conciliação ainda é um trabalho manual.",
+        "solution": "Integração técnica do gateway no seu canal de venda ou sistema, com testes de cobrança real.",
+        "implementation": "Escolha do gateway, credenciais, webhooks, estados de pagamento e checklist de ida para produção.",
+        "hook": "O dinheiro entra por um fluxo rastreável, não por prints no WhatsApp.",
+        "cta": "Quero integrar cobranças"
+      },
+      "performanceWeb": {
+        "title": "Performance e ecommerce",
+        "subtitle": "Velocidade, estrutura e menos fricção para converter.",
+        "description": "Otimizo carga, Core Web Vitals e o fluxo de compra. Search Console e GBP ficam na infraestrutura.",
+        "longDescription": "Se o site ou a loja já existem e perdem por lentidão ou checkout pesado, priorizo as mudanças de maior impacto comercial. Não é ranqueamento local: é a página performar.",
+        "problem": "O site carrega lento, o carrinho é abandonado ou a estrutura impede converter o tráfego que você já tem.",
+        "solution": "Auditoria de desempenho e conversão, depois melhorias por etapas no stack atual.",
+        "implementation": "Core Web Vitals, peso de assets, simplificação de checkout e integrações de venda. GBP e sitemaps entram no SEO técnico.",
+        "hook": "Você converte melhor com o mesmo tráfego, sem reconstruir tudo no primeiro mês.",
+        "cta": "Quero acelerar meu site"
+      },
+      "servidoresCloud": {
+        "title": "Deploy e servidores",
+        "subtitle": "cPanel ou Vercel, conforme o projeto.",
+        "description": "Configuro, migro e deixo a produção estável: DNS, SSL, ambientes e backup inicial.",
+        "longDescription": "O código não serve se o ambiente é frágil. Deixo o site ou o app em um hosting que você consiga operar: cPanel clássico ou Vercel para frontends modernos.",
+        "problem": "O deploy é manual, o SSL falha ou ninguém sabe reproduzir a produção.",
+        "solution": "Ambiente de produção documentado, migração controlada e checklist de go-live.",
+        "implementation": "cPanel ou Vercel, DNS, certificados, variáveis de ambiente e uma rotina inicial de backup.",
+        "hook": "Você publica com um processo repetível, não com “vamos ver se sobe desta vez”.",
+        "cta": "Quero deixar a produção em ordem"
+      },
+      "retencionMensual": {
+        "title": "Retenção de manutenção",
+        "subtitle": "Pacote mensal, não um projeto infinito.",
+        "description": "Patches, backups, segurança e suporte para o sistema não degradar depois do lançamento.",
+        "longDescription": "O site ou o app já está no ar. Este serviço é recorrente: cota de horas, janelas de patch e um canal de suporte. Diferente de “fazer o site”.",
+        "problem": "Ninguém olha atualizações, backups nem incidentes até algo cair numa sexta.",
+        "solution": "Uma retenção com escopo fechado: segurança, cópias, monitoramento básico e resposta a falhas.",
+        "implementation": "Acordo mensal, inventário do stack, calendário de patches e registro de mudanças.",
+        "hook": "Você dorme sabendo que tem alguém responsável para o sistema não apodrecer.",
+        "cta": "Quero uma retenção mensal"
+      },
+      "seoTecnicoLocal": {
+        "title": "SEO técnico e posicionamento local",
+        "subtitle": "Search Console, sitemaps e Google Business Profile.",
+        "description": "Deixo a base para o Google ler o site e te encontrarem no mapa. A velocidade da página é o outro serviço.",
+        "longDescription": "Indexação, sitemaps, erros de cobertura e ficha do negócio. Complementa um site já publicado; não substitui conteúdo de blog nem ads.",
+        "problem": "O Google não entende o site ou a ficha local está incompleta e você perde buscas de “perto”.",
+        "solution": "Configuração técnica de GSC, sitemaps e GBP alinhados ao domínio e às URLs reais.",
+        "implementation": "Verificação do Search Console, sitemap, revisão de cobertura e otimização do Google Business Profile.",
+        "hook": "O site fica legível para o Google e o negócio aparece onde te buscam na região.",
+        "cta": "Quero SEO técnico local"
       }
-    },
-    "existingProjects": {
-      "slug": "melhorias-web-sites"
-    },
-    "newProjects": {
-      "slug": "desenvolvimento-do-zero"
     }
   },
   "Navigation": {
@@ -335,8 +385,8 @@
     "navCta": "Fale comigo",
     "whatsappMessage": {
       "clientGeneric": "Olá Daniel, vim de {page} e quero falar sobre um projeto web.",
-      "clientService": "Olá Daniel, tenho interesse em: {objective} / {scenario}. Podemos conversar?",
-      "clientObjective": "Olá Daniel, tenho interesse no objetivo: {objective}. Pode me orientar sobre a melhor rota?",
+      "clientService": "Olá Daniel, tenho interesse em: {pillar} / {item}. Podemos conversar?",
+      "clientObjective": "Olá Daniel, tenho interesse na linha: {pillar}. Pode me orientar sobre o melhor serviço?",
       "hiring": "Olá Daniel, vi seu currículo e gostaria de falar sobre uma oportunidade como desenvolvedor."
     },
     "form": {
@@ -354,12 +404,12 @@
   },
   "Footer": {
     "brand": "DaniDevCol",
-    "description": "Desenvolvimento web e otimização SEO.",
+    "description": "Automação interna, desenvolvimento web e infraestrutura.",
     "services": {
       "title": "Serviços",
-      "webDesign": "Design Web",
-      "seo": "Otimização SEO",
-      "customSoftware": "Software sob Medida"
+      "automation": "Automação interna",
+      "web": "Desenvolvimento web",
+      "infrastructure": "Infraestrutura"
     },
     "company": {
       "title": "Empresa",
@@ -492,26 +542,24 @@
   },
   "Metadata": {
     "home": {
-      "title": "Desenvolvedor web na Colômbia | danidevcol",
-      "description": "Desenvolvedor web freelancer na Colômbia. Crio, redesenho e otimizo sites rápidos e multilíngues para empresas globais.",
+      "title": "Automação, web e infraestrutura | danidevcol",
+      "description": "Automação B2B, desenvolvimento web e manutenção desde a Colômbia. Apps Script, Next.js, WordPress, Laravel, cPanel e Vercel.",
       "keywords": [
         "danidevcol",
+        "automação de processos",
+        "Google Apps Script",
         "desenvolvimento web Colômbia",
-        "desenvolvedor web freelancer",
-        "otimização web internacional",
-        "desenvolvimento web global",
-        "otimização de sites",
-        "redesign de site",
-        "sites para empresas",
-        "contratar desenvolvedor web",
-        "melhorar site",
-        "editar site",
+        "WordPress",
+        "infraestrutura",
+        "SEO técnico",
+        "manutenção de sites",
+        "software interno",
         "Colômbia"
       ]
     },
     "services": {
-      "title": "Serviços Web - Desenvolvimento, SEO e Otimização | DaniDevCol",
-      "description": "Design web responsivo, desenvolvimento Next.js, otimização SEO e consultoria digital. Soluções profissionais para empresas globais da Colômbia. Potencialize sua presença online."
+      "title": "Serviços: automação, web e infraestrutura | DaniDevCol",
+      "description": "Três linhas: automação B2B (Workspace, plataformas, ISO, IA), desenvolvimento web e gateways, e infraestrutura com retenção e SEO técnico local."
     },
     "portfolio": {
       "title": "Portfólio Web - Projetos Next.js e React | DaniDevCol",
