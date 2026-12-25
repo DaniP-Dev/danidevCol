@@ -10,7 +10,7 @@ export default function Benefits() {
             <h2 className="text-3xl md:text-4xl font-bold mb-10 text-center text-[#0F172A] tracking-tight">
               {t("benefits.title")}
             </h2>
-            <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 w-full">
+            <ul className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 w-full">
                 <li className="floating-card relative bg-white dark:bg-[#111827] rounded-xl border border-[#E2E8F0] dark:border-[#334155] p-8 flex flex-col items-start before:absolute before:left-8 before:right-8 before:top-0 before:h-1 before:rounded-b-full before:bg-[#0F766E]">
                     <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xl mb-5" aria-hidden="true">
                       🚀

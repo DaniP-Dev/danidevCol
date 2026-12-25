@@ -12,7 +12,6 @@ import Header from "@/src/components/layout/Header";
 import { ThemeProvider } from "@/src/components/providers/ThemeProvider";
 import { siteConfig, socialLinks } from "@/src/libs/constants";
 import Script from "next/script";
-import LanguageSuggestionModal from "@/src/components/layout/LanguageSuggestionModal";
 
 const GTM_ID_REGEX = /^GTM-[A-Z0-9]+$/i;
 
@@ -195,17 +194,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               />
               {/* Header siempre visible */}
               <Header />
-              <LanguageSuggestionModal />
 
               {/* Grid container para Desktop */}
-              <div className="md:grid md:grid-cols-[250px_1fr] md:h-[calc(100vh-80px)]">
+              <div className="lg:grid lg:grid-cols-[250px_1fr] lg:h-[calc(100vh-80px)]">
                 {/* Sidebar Desktop - Fixed con scroll interno */}
-                <aside className="app-sidebar hidden md:block md:overflow-y-auto md:border-r border-[#E2E8F0] dark:border-[#1e293b] bg-[#F8FAFC] dark:bg-[#0f172a]">
+                <aside className="app-sidebar hidden lg:block lg:overflow-y-auto lg:border-r border-[#E2E8F0] dark:border-[#1e293b] bg-[#F8FAFC] dark:bg-[#0f172a]">
                   <NavBar typeDisplay="desktop" />
                 </aside>
 
                 {/* Main content con scroll */}
-                <main className="md:overflow-y-auto pb-16 md:pb-0">
+                <main className="lg:overflow-y-auto pb-20 lg:pb-0">
                   <div className="page-stage bg-white dark:bg-[#0b1120] min-h-screen">
                     {children}
                   </div>
@@ -214,7 +212,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               </div>
 
               {/* Bottom Nav Mobile - Fixed */}
-              <div className="md:hidden">
+              <div className="lg:hidden">
                 <NavBar typeDisplay="mobile" />
               </div>
             </NextIntlClientProvider>

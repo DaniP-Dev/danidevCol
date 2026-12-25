@@ -118,10 +118,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section>
 
 
-        <div className="relative py-16 bg-[#F8FAFC] sm:py-20 lg:py-24 border-b border-[#E2E8F0]">
+        <div className="relative py-12 bg-[#F8FAFC] sm:py-16 lg:py-24 border-b border-[#E2E8F0]">
           <div className="relative px-6 mx-auto max-w-[1120px] grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] items-center gap-10 lg:gap-12">
             <div className="max-w-xl mx-auto text-center lg:max-w-xl lg:text-left lg:mx-0">
-              <h1 className="text-4xl font-bold text-[#0F172A] sm:text-5xl xl:text-6xl leading-tight">{t("hero.title")}</h1>
+              <h1 className="text-[32px] font-bold text-[#0F172A] sm:text-5xl xl:text-6xl leading-[1.12]">{t("hero.title")}</h1>
               <p className="mt-6 text-lg font-normal leading-7 text-[#475569] lg:max-w-md">{t("hero.subtitle")}</p>
               <p className="mt-4 text-base font-normal leading-7 text-[#475569] lg:max-w-md">{t("hero.body")}</p>
 
@@ -230,7 +230,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {processSteps.map((step, index) => (
             <div
               key={step}
@@ -264,7 +264,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {pillarCards.map((service) => {
             return (
               <Link
@@ -360,7 +360,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             location="home_final"
             locale={locale}
             message={whatsappMessage}
-            className="inline-flex items-center justify-center justify-self-end px-8 py-4 bg-[#0F766E] text-white font-semibold text-base rounded-lg border border-[#0F766E] hover:bg-[#115E59] transition-colors"
+            className="inline-flex items-center justify-center justify-self-start md:justify-self-end px-6 md:px-8 py-4 bg-[#0F766E] text-white font-semibold text-base rounded-lg border border-[#0F766E] hover:bg-[#115E59] transition-colors"
           >
             {t("cta.button")}
           </ContactCTA>

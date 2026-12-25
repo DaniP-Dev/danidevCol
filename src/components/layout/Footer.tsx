@@ -15,7 +15,7 @@ export default function Footer() {
   });
 
   return (
-    <footer className="relative z-20 bg-[#F8FAFC] dark:bg-[#111827] text-[#475569] dark:text-[#94a3b8] py-14 border-t border-[#E2E8F0] dark:border-[#334155] shadow-[0_-14px_36px_rgba(15,23,42,0.10),0_-3px_10px_rgba(15,23,42,0.05)] dark:shadow-[0_-20px_44px_rgba(0,0,0,0.42),0_-4px_12px_rgba(0,0,0,0.28)]">
+    <footer className="relative z-20 bg-[#F8FAFC] dark:bg-[#111827] text-[#475569] dark:text-[#94a3b8] py-10 md:py-14 border-t border-[#E2E8F0] dark:border-[#334155] shadow-[0_-14px_36px_rgba(15,23,42,0.10),0_-3px_10px_rgba(15,23,42,0.05)] dark:shadow-[0_-20px_44px_rgba(0,0,0,0.42),0_-4px_12px_rgba(0,0,0,0.28)]">
       <div className="container mx-auto px-4">
         {/* Columnas del Footer */}
         <div className="flex flex-col md:flex-row flex-wrap justify-between gap-8 pb-8">

@@ -110,7 +110,7 @@ export default async function page({ params }: { params: Promise<{ locale: strin
           }),
         }}
       />
-      <section className="w-full py-16 md:py-24 px-6 flex flex-col items-center bg-white dark:bg-[#0b1120]">
+      <section className="w-full py-12 md:py-16 lg:py-24 px-4 sm:px-6 flex flex-col items-center bg-white dark:bg-[#0b1120]">
         <h1 className="text-3xl md:text-5xl font-bold mb-4 text-[#0F172A] text-center max-w-3xl">
           {t("title")}
         </h1>

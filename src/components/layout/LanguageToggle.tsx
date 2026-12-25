@@ -5,7 +5,6 @@ import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/src/i18n/navigation";
 import { routing } from "@/src/i18n/routing";
 import {
-  clearLocaleSuggestionDismissedCookie,
   setLocalePreferenceCookie,
 } from "@/src/i18n/localePreference";
 
@@ -68,7 +67,6 @@ export default function LanguageToggle() {
   const handleLanguageChange = (newLocale: string) => {
     setIsOpen(false);
     setLocalePreferenceCookie(newLocale);
-    clearLocaleSuggestionDismissedCookie();
     router.replace(pathname, { locale: newLocale });
   };
 

@@ -181,7 +181,7 @@ export default async function page({ params }: { params: Promise<{ locale: strin
                 {t("enterpriseWordPress.problem.description")}
               </p>
             </div>
-            <div className="grid gap-6 md:grid-cols-3">
+            <div className="grid gap-6 lg:grid-cols-3">
               {problems.map((problem, index) => (
                 <article key={problem} className="floating-card rounded-xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111827] p-7">
                   <p className="mb-4 text-sm font-bold text-[#0F766E] dark:text-[#2dd4bf]">0{index + 1}</p>
@@ -202,7 +202,7 @@ export default async function page({ params }: { params: Promise<{ locale: strin
                 {t("enterpriseWordPress.solutions.description")}
               </p>
             </div>
-            <div className="grid gap-6 md:grid-cols-3">
+            <div className="grid gap-6 lg:grid-cols-3">
               {modules.map((module) => (
                 <article key={module.key} className="floating-card relative rounded-xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111827] p-8">
                   <span className="absolute left-8 right-8 top-0 h-1 rounded-b-full bg-[#0F766E]" aria-hidden="true" />
@@ -227,7 +227,7 @@ export default async function page({ params }: { params: Promise<{ locale: strin
             <h2 className="mb-10 text-3xl font-bold text-[#0F172A] dark:text-[#F8FAFC] md:text-4xl">
               {t("enterpriseWordPress.process.title")}
             </h2>
-            <div className="grid gap-6 md:grid-cols-3">
+            <div className="grid gap-6 lg:grid-cols-3">
               {steps.map((step) => (
                 <article key={step.number} className="floating-card rounded-xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111827] p-8">
                   <p className="text-sm font-bold text-[#0F766E] dark:text-[#2dd4bf]">{step.number}</p>

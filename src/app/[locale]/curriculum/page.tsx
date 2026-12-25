@@ -138,7 +138,7 @@ export default async function CurriculumPage({
         }}
       />
       <div className="min-h-screen bg-white dark:bg-[#0b1120] py-8 sm:py-16 print:bg-white print:py-0">
-        <div className="mx-auto w-full max-w-[850px] bg-white border border-[#E2E8F0] rounded-xl shadow-[0_12px_36px_rgba(15,23,42,0.08)] print:border-0 print:rounded-none print:shadow-none font-sans text-[#475569] text-[13.5px] leading-snug px-6 sm:px-16 py-8 sm:py-14">
+        <div className="mx-auto w-full max-w-[850px] bg-white border border-[#E2E8F0] rounded-xl shadow-[0_12px_36px_rgba(15,23,42,0.08)] print:border-0 print:rounded-none print:shadow-none font-sans text-[#475569] text-[13.5px] leading-snug px-4 sm:px-16 py-8 sm:py-14">
 
           {/* ── ENCABEZADO ── */}
           <header className="mb-8 flex flex-col items-center">
