@@ -20,12 +20,14 @@
           th { background: #f8fafc; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
           tr:hover td { background: #f8fafc; }
           .url { word-break: break-all; }
+          .url a { color: #0f766e; text-decoration: none; }
+          .url a:hover { text-decoration: underline; }
           .meta { color: #64748b; font-size: 13px; }
         </style>
       </head>
       <body>
         <h1>Sitemap</h1>
-        <p>Generated URLs for search engines and browser preview.</p>
+        <p>Indexable URLs for search engines and browser preview.</p>
         <table>
           <thead>
             <tr>
@@ -38,7 +40,12 @@
           <tbody>
             <xsl:for-each select="sitemap:urlset/sitemap:url">
               <tr>
-                <td class="url"><xsl:value-of select="sitemap:loc" /></td>
+                <td class="url">
+                  <a>
+                    <xsl:attribute name="href"><xsl:value-of select="sitemap:loc" /></xsl:attribute>
+                    <xsl:value-of select="sitemap:loc" />
+                  </a>
+                </td>
                 <td class="meta"><xsl:value-of select="sitemap:lastmod" /></td>
                 <td class="meta"><xsl:value-of select="sitemap:changefreq" /></td>
                 <td class="meta"><xsl:value-of select="sitemap:priority" /></td>
