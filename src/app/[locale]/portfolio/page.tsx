@@ -110,11 +110,11 @@ export default async function page({ params }: { params: Promise<{ locale: strin
           }),
         }}
       />
-      <section className="w-full py-10 px-4 flex flex-col items-center bg-teal-50/50 dark:bg-[#0b111a]">
-        <h1 className="text-2xl md:text-3xl font-bold mb-3 text-teal-700 dark:text-teal-300 text-center max-w-3xl">
+      <section className="w-full py-16 md:py-24 px-6 flex flex-col items-center bg-white dark:bg-[#0b1120]">
+        <h1 className="text-3xl md:text-5xl font-bold mb-4 text-[#0F172A] text-center max-w-3xl">
           {t("title")}
         </h1>
-        <p className="text-base text-gray-600 dark:text-gray-400 mb-8 text-center max-w-2xl">
+        <p className="text-base md:text-lg text-[#475569] mb-8 text-center max-w-2xl leading-relaxed">
           {t("intro")}
         </p>
         <div className="flex flex-wrap justify-center gap-3 mb-8">
@@ -124,7 +124,7 @@ export default async function page({ params }: { params: Promise<{ locale: strin
               href={t(`projects.${key}.link`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 text-sm font-semibold text-teal-800 dark:text-teal-200 bg-white/80 dark:bg-white/5 border border-teal-200/60 dark:border-teal-800/60 rounded-full hover:bg-teal-50 dark:hover:bg-teal-900/30 transition-colors"
+              className="px-5 py-2.5 text-sm font-semibold text-[#0F172A] bg-white border border-[#E2E8F0] rounded-lg hover:border-[#0F766E] hover:text-[#0F766E] transition-colors"
             >
               {t(`featuredProjects.${key}`)}
             </a>
@@ -132,22 +132,22 @@ export default async function page({ params }: { params: Promise<{ locale: strin
         </div>
         <PortfolioGrid projects={projects} />
 
-        <div className="mt-14 w-full max-w-3xl rounded-3xl bg-linear-to-r from-teal-600 to-emerald-600 dark:from-teal-800 dark:to-emerald-900 p-8 md:p-10 text-center text-white shadow-xl">
-          <h2 className="text-2xl md:text-3xl font-extrabold mb-3">{t("finalCta.title")}</h2>
-          <p className="text-base md:text-lg text-white/90 mb-8">{t("finalCta.description")}</p>
+        <div className="mt-16 w-full max-w-[1120px] rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-8 md:p-12 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[#0F172A]">{t("finalCta.title")}</h2>
+          <p className="text-base md:text-lg text-[#475569] mb-8 max-w-2xl mx-auto">{t("finalCta.description")}</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <ContactCTA
               location="portfolio_final"
               locale={locale}
               message={whatsappMessage}
-              className="px-8 py-4 bg-white text-teal-800 dark:text-teal-900 font-bold rounded-lg hover:bg-teal-50 transition-all duration-300"
+              className="px-8 py-4 bg-[#0F766E] text-white font-semibold rounded-lg border border-[#0F766E] hover:bg-[#115E59] transition-colors"
             >
               {t("finalCta.whatsapp")}
             </ContactCTA>
             <Link
               href="/services"
               locale={locale}
-              className="px-8 py-4 bg-white/20 text-white font-bold rounded-lg border-2 border-white/40 hover:bg-white/30 transition-all duration-300 text-center"
+              className="px-8 py-4 bg-white text-[#0F172A] font-semibold rounded-lg border border-[#E2E8F0] hover:border-[#0F766E] transition-colors text-center"
             >
               {t("finalCta.services")}
             </Link>

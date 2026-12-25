@@ -105,6 +105,69 @@
     }
   },
   "Services": {
+    "enterpriseWordPress": {
+      "hero": {
+        "title": "Implementaciones empresariales a medida sobre WordPress",
+        "description": "Diseñamos plugins y flujos operativos que se adaptan a los procesos de tu empresa sobre WordPress/cPanel. Campos, roles, validaciones y destinos configurables en tu propio servidor, sin depender de portales externos ni licencias SaaS costosas.",
+        "cta": "Agendar diagnóstico",
+        "panelLabel": "Una solución sobre tu propio WordPress",
+        "panelTitle": "Un sistema operativo propio que respeta cómo trabaja tu empresa."
+      },
+      "problem": {
+        "title": "El problema que resolvemos",
+        "description": "Cuando cada área trabaja con datos dispersos, el seguimiento depende de mensajes y decisiones manuales. Eliminamos esa fricción sin reemplazar tu WordPress ni obligarte a adoptar una herramienta ajena.",
+        "items": {
+          "files": "Información repartida entre WhatsApp, correo, hojas de cálculo y carpetas sin criterios comunes.",
+          "validation": "Estados, vigencias o entregas confirmados manualmente mediante llamadas y seguimiento individual.",
+          "cost": "Plataformas SaaS rígidas que cobran por usuarios, límites o licencias sin adaptarse a tu operación."
+        }
+      },
+      "solutions": {
+        "title": "Soluciones que implementamos",
+        "description": "Tres patrones operativos configurables. La estructura se adapta a tu sector, a tus campos y a tus responsables.",
+        "validation": {
+          "title": "Verificación y consulta",
+          "description": "Consulta pública o privada de estados, vigencias, órdenes o constancias.",
+          "bullet1": "Acceso por enlace, QR o código.",
+          "bullet2": "Certificados, garantías, habilitaciones o entregas.",
+          "bullet3": "Información actualizada desde una fuente controlada."
+        },
+        "documents": {
+          "title": "Ingreso y clasificación de información",
+          "description": "Formularios configurables según cada proceso, trámite o solicitud.",
+          "bullet1": "Campos y validaciones propias de tu operación.",
+          "bullet2": "Entrega a Drive, servidor, Sheets o correo.",
+          "bullet3": "Clasificación, archivos y estado centralizados."
+        },
+        "pqrs": {
+          "title": "Radicación y seguimiento interno",
+          "description": "Tickets, PQRS o solicitudes con folio, responsables y trazabilidad.",
+          "bullet1": "Folio único y estados configurables.",
+          "bullet2": "Panel limpio dentro de wp-admin.",
+          "bullet3": "Responsables, bitácora y respaldo en Sheets o BD."
+        }
+      },
+      "process": {
+        "title": "Cómo trabajamos",
+        "step1": {
+          "title": "Diagnóstico del proceso",
+          "description": "Revisamos campos, responsables, validaciones y puntos donde se pierde tiempo."
+        },
+        "step2": {
+          "title": "Implementación en WordPress",
+          "description": "Configuramos el plugin sobre tu WordPress/cPanel actual, respetando roles y flujos propios."
+        },
+        "step3": {
+          "title": "Entrega y capacitación",
+          "description": "Probamos casos reales, documentamos el flujo y dejamos a tu equipo preparado para operar."
+        }
+      },
+      "cta": {
+        "title": "Convierte un proceso crítico en una operación controlada",
+        "description": "Cuéntanos qué información recibes, verificas o haces seguimiento hoy y diseñaremos el primer módulo para tu empresa.",
+        "button": "Hablar por WhatsApp"
+      }
+    },
     "benefits": {
       "title": "¿Por qué trabajar conmigo?",
       "items": {
@@ -404,12 +467,10 @@
   },
   "Footer": {
     "brand": "DaniDevCol",
-    "description": "Automatización interna, desarrollo web e infraestructura.",
+    "description": "Implementaciones empresariales a medida en WordPress.",
     "services": {
       "title": "Servicios",
-      "automation": "Automatización interna",
-      "web": "Desarrollo web",
-      "infrastructure": "Infraestructura"
+      "implementations": "WordPress empresarial"
     },
     "company": {
       "title": "Empresa",
@@ -418,7 +479,7 @@
     },
     "location": {
       "title": "Ubicación",
-      "global": "Colombia (Atención Global)"
+      "global": "Atención remota · Colombia y LATAM"
     },
     "rights": "Todos los derechos reservados."
   },

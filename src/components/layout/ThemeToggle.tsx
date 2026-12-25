@@ -23,8 +23,9 @@ export default function ThemeToggle() {
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
       type="button"
-      className="p-2 rounded-lg text-white bg-gray-700 dark:bg-gray-300 dark:text-gray-900 hover:bg-gray-600 dark:hover:bg-gray-200 transition-all duration-300 transform hover:scale-105"
-      aria-label="Toggle dark mode"
+      className="p-2 rounded-lg border border-[#E2E8F0] dark:border-[#334155] text-[#475569] dark:text-[#F8FAFC] bg-white dark:bg-[#111827] shadow-[0_6px_16px_rgba(15,23,42,0.10)] dark:shadow-[0_8px_20px_rgba(0,0,0,0.42)] hover:bg-[#F8FAFC] dark:hover:bg-[#1e293b] transition-all"
+      aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+      title={isDark ? "Modo claro" : "Modo oscuro"}
     >
       {isDark ? (
         // Moon icon for dark mode (shows we are in dark, click for light)

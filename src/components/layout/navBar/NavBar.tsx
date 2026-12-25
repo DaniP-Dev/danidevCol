@@ -32,15 +32,15 @@ export default function NavBar({ typeDisplay = "mobile" }: Props) {
   // Función helper para los estilos de íconos
   const getIconClass = () => 
     isMobile
-      ? "w-7 h-7 mb-2 text-white group-hover:text-chrome-accent"
-      : "w-7 h-7 text-white shrink-0";
+      ? "w-6 h-6 mb-1 text-[#475569] group-hover:text-[#0F766E]"
+      : "w-5 h-5 text-[#475569] shrink-0";
 
   return (
     <nav
       className={`${
         isMobile
-          ? "fixed bottom-0 left-0 z-50 w-full h-16 bg-chrome border-t border-chrome"
-          : "sticky top-0 h-full p-4"
+          ? "fixed bottom-0 left-0 z-50 w-full h-16 bg-white dark:bg-[#0f172a] border-t border-[#E2E8F0] dark:border-[#1e293b]"
+          : "sticky top-0 h-full p-4 shadow-[inset_-1px_0_0_rgba(226,232,240,0.8)] dark:shadow-[inset_-1px_0_0_rgba(51,65,85,0.8)]"
       }`}
     >
       <div
@@ -64,7 +64,7 @@ export default function NavBar({ typeDisplay = "mobile" }: Props) {
             className={
               isMobile
                 ? "inline-flex flex-col items-center justify-center px-5 hover-chrome group"
-                : "flex items-center gap-3 p-3 text-white hover-chrome rounded-lg transition-colors"
+                : "flex items-center gap-3 p-3 text-[#475569] dark:text-[#94a3b8] hover:bg-white dark:hover:bg-[#1e293b] hover:shadow-[0_6px_18px_rgba(15,23,42,0.07)] rounded-lg transition-all"
             }
           >
             {/* INICIO */}
@@ -126,8 +126,8 @@ export default function NavBar({ typeDisplay = "mobile" }: Props) {
             <span
               className={
                 isMobile
-                  ? "text-sm font-bold text-white group-hover:text-chrome-accent"
-                  : "text-xl font-black text-white"
+                  ? "text-sm font-semibold text-[#475569] group-hover:text-[#0F766E]"
+                  : "text-base font-semibold text-[#0F172A]"
               }
             >
               {t(getTranslationKey(item.href as string))}
@@ -140,7 +140,7 @@ export default function NavBar({ typeDisplay = "mobile" }: Props) {
             location="nav_desktop"
             locale={locale}
             message={whatsappMessage}
-            className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-linear-to-r from-teal-600 to-emerald-600 dark:from-teal-700 dark:to-emerald-700 px-4 py-3 text-base font-bold text-white transition hover:shadow-lg hover:shadow-teal-500/30"
+            className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-[#0F766E] px-4 py-3 text-base font-semibold text-white transition-colors hover:bg-[#115E59]"
           >
             {t("contact")}
           </ContactCTA>

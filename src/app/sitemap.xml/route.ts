@@ -1,14 +1,8 @@
 import { routing } from "@/src/i18n/routing";
 import { sitemapLastModified } from "@/src/libs/constants";
 import {
-  buildItemLanguageAlternates,
   buildLanguageAlternates,
-  buildPillarLanguageAlternates,
 } from "@/src/libs/seo";
-import {
-  getServiceCombinations,
-  servicePillarKeys,
-} from "@/src/libs/services";
 
 function escapeXml(value: string): string {
   return value
@@ -55,17 +49,6 @@ export async function GET() {
   const servicesAlternates = buildLanguageAlternates("/services");
   const portfolioAlternates = buildLanguageAlternates("/portfolio");
   const curriculumAlternates = buildLanguageAlternates("/curriculum");
-  const pillarEntries = await Promise.all(
-    servicePillarKeys.map(async (pillarKey) => ({
-      key: pillarKey,
-      alternates: await buildPillarLanguageAlternates(pillarKey),
-    })),
-  );
-  const itemEntries = await Promise.all(
-    getServiceCombinations().map(async ({ pillar, item }) => ({
-      alternates: await buildItemLanguageAlternates(pillar, item),
-    })),
-  );
 
   const sitemapParts: string[] = [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -120,34 +103,6 @@ export async function GET() {
           changefreq: section.changefreq,
           priority: section.priority,
           languages: section.languages,
-        }),
-      );
-    }
-  }
-
-  for (const pillar of pillarEntries) {
-    for (const locale of routing.locales) {
-      sitemapParts.push(
-        buildUrlEntry({
-          url: pillar.alternates[locale],
-          lastMod: sitemapLastModified.servicePillars,
-          changefreq: "monthly",
-          priority: "0.8",
-          languages: pillar.alternates,
-        }),
-      );
-    }
-  }
-
-  for (const item of itemEntries) {
-    for (const locale of routing.locales) {
-      sitemapParts.push(
-        buildUrlEntry({
-          url: item.alternates[locale],
-          lastMod: sitemapLastModified.serviceItems,
-          changefreq: "monthly",
-          priority: "0.7",
-          languages: item.alternates,
         }),
       );
     }

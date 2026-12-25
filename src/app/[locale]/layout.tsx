@@ -200,13 +200,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               {/* Grid container para Desktop */}
               <div className="md:grid md:grid-cols-[250px_1fr] md:h-[calc(100vh-80px)]">
                 {/* Sidebar Desktop - Fixed con scroll interno */}
-                <aside className="hidden md:block md:overflow-y-auto md:border-r border-chrome bg-chrome">
+                <aside className="app-sidebar hidden md:block md:overflow-y-auto md:border-r border-[#E2E8F0] dark:border-[#1e293b] bg-[#F8FAFC] dark:bg-[#0f172a]">
                   <NavBar typeDisplay="desktop" />
                 </aside>
 
                 {/* Main content con scroll */}
                 <main className="md:overflow-y-auto pb-16 md:pb-0">
-                  <div className="bg-white dark:bg-black min-h-screen ">
+                  <div className="page-stage bg-white dark:bg-[#0b1120] min-h-screen">
                     {children}
                   </div>
                   <Footer />

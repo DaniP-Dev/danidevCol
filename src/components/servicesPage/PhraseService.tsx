@@ -4,8 +4,8 @@ export default function PhraseService() {
   const t = useTranslations("Services");
 
   return (
-    <section className="py-8 px-4 max-w-4xl mx-auto text-center">
-      <p className="text-lg md:text-xl text-teal-800 dark:text-teal-300 font-semibold leading-relaxed">
+    <section className="py-10 md:py-14 px-6 max-w-[1120px] mx-auto text-center">
+      <p className="text-xl md:text-2xl text-[#0F172A] font-semibold leading-relaxed mx-auto">
         {t("page.highlight")}
       </p>
     </section>

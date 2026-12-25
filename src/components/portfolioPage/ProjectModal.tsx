@@ -28,14 +28,14 @@ const ProjectModal = ({ isOpen, onClose, project }: ProjectModalProps) => {
     <>
       {/* Overlay */}
       <div
-        className="fixed inset-0 bg-black bg-opacity-50 z-40 transition-opacity"
+        className="fixed inset-0 bg-[#0F172A]/20 z-40"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Modal */}
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div className="bg-white dark:bg-gray-900 rounded-lg shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div className="bg-white border border-[#E2E8F0] rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-[0_24px_64px_rgba(15,23,42,0.18)]">
           {/* Header */}
           <div className="relative">
             <Image
@@ -50,7 +50,7 @@ const ProjectModal = ({ isOpen, onClose, project }: ProjectModalProps) => {
             />
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 bg-red-500 hover:bg-red-600 text-white rounded-full w-10 h-10 flex items-center justify-center transition-colors"
+              className="absolute top-4 right-4 bg-white hover:bg-[#F8FAFC] text-[#0F172A] border border-[#E2E8F0] rounded-lg w-10 h-10 flex items-center justify-center transition-colors"
               aria-label={t("labels.closeModal")}
             >
               <svg
@@ -71,48 +71,30 @@ const ProjectModal = ({ isOpen, onClose, project }: ProjectModalProps) => {
 
           {/* Content */}
           <div className="p-6">
-            {/* Title and Badge */}
+            {/* Title */}
             <div className="flex items-start justify-between mb-4">
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                <h2 className="text-3xl font-bold text-[#0F172A] mb-2">
                   {project.name}
                 </h2>
-                {project.isTrending && (
-                  <span className="inline-flex items-center bg-brand-softer border border-brand-subtle text-fg-brand-strong text-xs font-medium px-2 py-1 rounded-sm">
-                    <svg
-                      className="w-3 h-3 me-1"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M13 10V3L4 14h7v7l9-11h-7z"
-                      />
-                    </svg>
-                    {t("labels.trending")}
-                  </span>
-                )}
               </div>
             </div>
 
             {/* Description */}
-            <p className="text-gray-700 dark:text-gray-300 text-base leading-relaxed mb-6">
+            <p className="text-[#475569] text-base leading-relaxed mb-6">
               {project.fullDescription}
             </p>
 
             {/* Technologies */}
             <div className="mb-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
+              <h3 className="text-lg font-semibold text-[#0F172A] mb-3">
                 {t("labels.technologies")}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="bg-brand-softer text-fg-brand-strong text-xs font-medium px-3 py-1 rounded-full"
+                    className="bg-[#F8FAFC] text-[#475569] text-xs font-medium px-3 py-1.5 rounded-lg border border-[#E2E8F0]"
                   >
                     {tech}
                   </span>
@@ -121,12 +103,12 @@ const ProjectModal = ({ isOpen, onClose, project }: ProjectModalProps) => {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex gap-3 pt-6 border-t border-gray-200 dark:border-gray-700">
+            <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-[#E2E8F0]">
               <a
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center text-white bg-brand hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium font-medium rounded-base py-2.5 transition-colors"
+                className="flex-1 inline-flex items-center justify-center text-white bg-[#0F766E] hover:bg-[#115E59] font-semibold rounded-lg py-3 transition-colors"
               >
                 <svg
                   className="w-4 h-4 me-2"
@@ -145,7 +127,7 @@ const ProjectModal = ({ isOpen, onClose, project }: ProjectModalProps) => {
               </a>
               <button
                 onClick={onClose}
-                className="px-6 py-2.5 text-gray-900 dark:text-white border border-gray-300 dark:border-gray-600 rounded-base hover:bg-gray-100 dark:hover:bg-gray-800 font-medium transition-colors"
+                className="px-6 py-3 text-[#0F172A] border border-[#E2E8F0] rounded-lg hover:bg-[#F8FAFC] font-semibold transition-colors"
               >
                 {t("labels.close")}
               </button>

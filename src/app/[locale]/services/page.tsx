@@ -24,13 +24,12 @@ export async function generateMetadata({
     title: { absolute: title },
     description,
     keywords: [
-      "automatización de procesos",
-      "desarrollo web",
-      "infraestructura",
-      "Google Apps Script",
-      "WordPress",
-      "SEO técnico",
-      "mantenimiento web",
+      "implementaciones WordPress empresariales",
+      "validación de certificados",
+      "recepción documental",
+      "gestión PQRS",
+      "plugins WordPress a medida",
+      "automatización empresarial",
     ],
     alternates,
     openGraph: buildPageOpenGraph({
@@ -43,14 +42,8 @@ export async function generateMetadata({
   };
 }
 
-import HeroSection from "@/src/components/servicesPage/HeroSection";
-import PhraseService from "@/src/components/servicesPage/PhraseService";
-import { getPillarSlug, serviceCatalog } from "@/src/libs/services";
-import CardService from "@/src/components/servicesPage/CardService";
-import Benefits from "@/src/components/servicesPage/Benefits";
 import { siteConfig } from "@/src/libs/constants";
 import ContactCTA from "@/src/components/layout/ContactCTA";
-import ContactForm from "@/src/components/contact/ContactForm";
 
 export default async function page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -64,19 +57,60 @@ export default async function page({ params }: { params: Promise<{ locale: strin
   const servicesUrl = typeof pageAlternates.canonical === "string"
     ? pageAlternates.canonical
     : pageAlternates.canonical?.toString() ?? `${siteConfig.url}/services`;
-  const pillarCards = await Promise.all(
-    serviceCatalog.map(async (pillar) => {
-      const pillarSlug = await getPillarSlug(locale, pillar.key);
-      return {
-        key: pillar.key,
-        href: `/services/${pillarSlug}`,
-        icon: pillar.icon,
-        title: t(`pillars.${pillar.key}.title`),
-        description: t(`pillars.${pillar.key}.description`),
-      };
-    }),
-  );
-  const serviceTypes = pillarCards.map((pillar) => pillar.title);
+  const modules = [
+    {
+      key: "validation",
+      title: t("enterpriseWordPress.solutions.validation.title"),
+      description: t("enterpriseWordPress.solutions.validation.description"),
+      bullets: [
+        t("enterpriseWordPress.solutions.validation.bullet1"),
+        t("enterpriseWordPress.solutions.validation.bullet2"),
+        t("enterpriseWordPress.solutions.validation.bullet3"),
+      ],
+    },
+    {
+      key: "documents",
+      title: t("enterpriseWordPress.solutions.documents.title"),
+      description: t("enterpriseWordPress.solutions.documents.description"),
+      bullets: [
+        t("enterpriseWordPress.solutions.documents.bullet1"),
+        t("enterpriseWordPress.solutions.documents.bullet2"),
+        t("enterpriseWordPress.solutions.documents.bullet3"),
+      ],
+    },
+    {
+      key: "pqrs",
+      title: t("enterpriseWordPress.solutions.pqrs.title"),
+      description: t("enterpriseWordPress.solutions.pqrs.description"),
+      bullets: [
+        t("enterpriseWordPress.solutions.pqrs.bullet1"),
+        t("enterpriseWordPress.solutions.pqrs.bullet2"),
+        t("enterpriseWordPress.solutions.pqrs.bullet3"),
+      ],
+    },
+  ];
+  const problems = [
+    t("enterpriseWordPress.problem.items.files"),
+    t("enterpriseWordPress.problem.items.validation"),
+    t("enterpriseWordPress.problem.items.cost"),
+  ];
+  const steps = [
+    {
+      number: "01",
+      title: t("enterpriseWordPress.process.step1.title"),
+      description: t("enterpriseWordPress.process.step1.description"),
+    },
+    {
+      number: "02",
+      title: t("enterpriseWordPress.process.step2.title"),
+      description: t("enterpriseWordPress.process.step2.description"),
+    },
+    {
+      number: "03",
+      title: t("enterpriseWordPress.process.step3.title"),
+      description: t("enterpriseWordPress.process.step3.description"),
+    },
+  ];
 
   return (
     <>
@@ -87,81 +121,145 @@ export default async function page({ params }: { params: Promise<{ locale: strin
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ProfessionalService",
-            "name": `${siteConfig.name} ${t("page.cardsTitle")}`,
-            "description": t("page.highlight"),
+            "name": `${siteConfig.name} Implementaciones Empresariales en WordPress`,
+            "description": t("enterpriseWordPress.hero.description"),
             "url": servicesUrl,
             "areaServed": "Worldwide",
             "availableLanguage": ["es", "en", "pt"],
-            "serviceType": serviceTypes
+            "serviceType": modules.map((module) => module.title)
           })
         }}
       />
-      <div className="flex flex-col w-full bg-background min-h-[calc(100vh-80px)]">
-      {/* Hero Section Container */}
-      <div className="w-full max-w-350 mx-auto px-4 md:px-8 mt-4 md:mt-6">
-        <HeroSection />
-      </div>
-      
-      {/* Phrase Spacer */}
-      <div className="pt-10 pb-6">
-        <PhraseService />
-      </div>
-      
-      {/* Services Cards */}
-      <div className="py-12 bg-teal-50/30 dark:bg-[#0b111a]/50 border-y border-teal-100/50 dark:border-white/5 relative">
-        <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-2xl md:text-3xl font-extrabold mb-8 text-center text-teal-800 dark:text-teal-400 tracking-tight">
-            {t("page.cardsTitle")}
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-center items-stretch">
-            {pillarCards.map((pillar) => (
-              <CardService
-                key={pillar.key}
-                href={pillar.href}
-                icon={pillar.icon}
-                title={pillar.title}
-                description={pillar.description}
-              />
-            ))}
+      <main className="w-full bg-white dark:bg-[#0b1120]">
+        <section className="border-b border-[#E2E8F0] dark:border-[#1e293b] bg-[#F8FAFC] dark:bg-[#0f172a]">
+          <div className="mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-10 px-6 py-16 md:py-24 lg:grid-cols-[1.15fr_0.85fr]">
+            <div>
+              <h1 className="max-w-3xl text-4xl font-bold leading-tight text-[#0F172A] dark:text-[#F8FAFC] md:text-5xl lg:text-6xl">
+                {t("enterpriseWordPress.hero.title")}
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg leading-7 text-[#475569] dark:text-[#94a3b8]">
+                {t("enterpriseWordPress.hero.description")}
+              </p>
+              <div className="mt-8">
+                <ContactCTA
+                  location="services_hero"
+                  locale={locale}
+                  message={whatsappMessage}
+                  className="inline-flex items-center justify-center rounded-lg border border-[#0F766E] bg-[#0F766E] px-7 py-4 font-semibold text-white transition-colors hover:bg-[#115E59]"
+                >
+                  {t("enterpriseWordPress.hero.cta")}
+                </ContactCTA>
+              </div>
+            </div>
+
+            <div className="floating-card rounded-xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111827] p-6 md:p-8">
+              <p className="text-sm font-semibold uppercase tracking-wide text-[#0F766E] dark:text-[#2dd4bf]">
+                {t("enterpriseWordPress.hero.panelLabel")}
+              </p>
+              <p className="mt-4 text-2xl font-bold leading-snug text-[#0F172A] dark:text-[#F8FAFC]">
+                {t("enterpriseWordPress.hero.panelTitle")}
+              </p>
+              <ul className="mt-6 space-y-3 text-[#475569] dark:text-[#94a3b8]">
+                {modules.map((module) => (
+                  <li key={module.key} className="flex items-start gap-3">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]" aria-hidden="true" />
+                    <span>{module.title}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        </div>
-      </div>
-      
-      {/* Benefits */}
-      <div className="pt-6">
-        <Benefits />
-      </div>
-      
-      {/* CTA Section */}
-      <div id="cta-section" className="w-full max-w-5xl mx-auto px-4 py-12 space-y-8">
-        <div className="bg-linear-to-r from-teal-600 to-emerald-500 dark:from-teal-800 dark:to-[#0d211e] rounded-3xl p-8 md:p-12 text-center text-white shadow-xl relative overflow-hidden">
-           <div className="relative z-10">
-             <h2 className="text-2xl md:text-3xl font-extrabold mb-4 tracking-tight">{t("page.cta.title")}</h2>
-             <p className="text-base md:text-lg font-medium mb-6 opacity-90 max-w-2xl mx-auto leading-relaxed">
-               {t("page.cta.description")}
-             </p>
+        </section>
+
+        <section className="bg-white dark:bg-[#0b1120] py-16 md:py-24">
+          <div className="mx-auto max-w-[1120px] px-6">
+            <div className="mb-10 grid items-end gap-6 border-b border-[#CBD5E1] dark:border-[#334155] pb-8 md:grid-cols-2">
+              <h2 className="text-3xl font-bold text-[#0F172A] dark:text-[#F8FAFC] md:text-4xl">
+                {t("enterpriseWordPress.problem.title")}
+              </h2>
+              <p className="max-w-xl text-lg leading-relaxed text-[#475569] dark:text-[#94a3b8] md:justify-self-end">
+                {t("enterpriseWordPress.problem.description")}
+              </p>
+            </div>
+            <div className="grid gap-6 md:grid-cols-3">
+              {problems.map((problem, index) => (
+                <article key={problem} className="floating-card rounded-xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111827] p-7">
+                  <p className="mb-4 text-sm font-bold text-[#0F766E] dark:text-[#2dd4bf]">0{index + 1}</p>
+                  <p className="text-base font-semibold leading-7 text-[#0F172A] dark:text-[#F8FAFC]">{problem}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-y border-[#E2E8F0] dark:border-[#1e293b] bg-[#EEF2F6] dark:bg-[#111827] py-16 md:py-24">
+          <div className="mx-auto max-w-[1120px] px-6">
+            <div className="mb-10 grid items-end gap-6 md:grid-cols-2">
+              <h2 className="text-3xl font-bold text-[#0F172A] dark:text-[#F8FAFC] md:text-4xl">
+                {t("enterpriseWordPress.solutions.title")}
+              </h2>
+              <p className="max-w-xl text-lg text-[#475569] dark:text-[#94a3b8] md:justify-self-end">
+                {t("enterpriseWordPress.solutions.description")}
+              </p>
+            </div>
+            <div className="grid gap-6 md:grid-cols-3">
+              {modules.map((module) => (
+                <article key={module.key} className="floating-card relative rounded-xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111827] p-8">
+                  <span className="absolute left-8 right-8 top-0 h-1 rounded-b-full bg-[#0F766E]" aria-hidden="true" />
+                  <h3 className="text-xl font-semibold text-[#0F172A] dark:text-[#F8FAFC]">{module.title}</h3>
+                  <p className="mt-3 leading-7 text-[#475569] dark:text-[#94a3b8]">{module.description}</p>
+                  <ul className="mt-6 space-y-3">
+                    {module.bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-3 text-sm leading-6 text-[#475569] dark:text-[#94a3b8]">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]" aria-hidden="true" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white dark:bg-[#0b1120] py-16 md:py-24">
+          <div className="mx-auto max-w-[1120px] px-6">
+            <h2 className="mb-10 text-3xl font-bold text-[#0F172A] dark:text-[#F8FAFC] md:text-4xl">
+              {t("enterpriseWordPress.process.title")}
+            </h2>
+            <div className="grid gap-6 md:grid-cols-3">
+              {steps.map((step) => (
+                <article key={step.number} className="floating-card rounded-xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111827] p-8">
+                  <p className="text-sm font-bold text-[#0F766E] dark:text-[#2dd4bf]">{step.number}</p>
+                  <h3 className="mt-4 text-xl font-semibold text-[#0F172A] dark:text-[#F8FAFC]">{step.title}</h3>
+                  <p className="mt-3 leading-7 text-[#475569] dark:text-[#94a3b8]">{step.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-[#E2E8F0] dark:border-[#1e293b] bg-[#EEF2F6] dark:bg-[#111827] py-16 md:py-24">
+          <div className="floating-card mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-8 rounded-xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111827] px-6 py-10 md:grid-cols-[1.3fr_0.7fr] md:px-12">
+            <div>
+              <h2 className="text-3xl font-bold text-[#0F172A] dark:text-[#F8FAFC] md:text-4xl">
+                {t("enterpriseWordPress.cta.title")}
+              </h2>
+              <p className="mt-4 max-w-2xl leading-7 text-[#475569] dark:text-[#94a3b8]">
+                {t("enterpriseWordPress.cta.description")}
+              </p>
+            </div>
             <ContactCTA
-              location="services_cta"
+              location="services_final"
               locale={locale}
               message={whatsappMessage}
-               className="inline-block px-6 py-3 bg-white text-teal-800 dark:text-teal-900 font-bold rounded-full hover:bg-teal-50 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-1"
-             >
-               {t("page.cta.button")}
+              className="inline-flex items-center justify-center justify-self-start rounded-lg border border-[#0F766E] bg-[#0F766E] px-7 py-4 font-semibold text-white transition-colors hover:bg-[#115E59] md:justify-self-end"
+            >
+              {t("enterpriseWordPress.cta.button")}
             </ContactCTA>
-           </div>
-           {/* Decoraciones de fondo */}
-           <div className="absolute -top-16 -left-16 w-48 h-48 bg-white/20 rounded-full blur-2xl"></div>
-           <div className="absolute -bottom-16 -right-16 w-48 h-48 bg-white/10 rounded-full blur-2xl"></div>
-        </div>
-
-        <ContactForm
-          intent="project"
-          locale={locale}
-          location="services_form"
-          className="max-w-2xl mx-auto"
-        />
-      </div>
-    </div>
+          </div>
+        </section>
+      </main>
     </>
   );
 }

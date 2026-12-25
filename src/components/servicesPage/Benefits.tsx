@@ -6,35 +6,35 @@ export default function Benefits() {
     const t = useTranslations("Services");
 
     return (
-        <section id="beneficios" className="py-10 px-4 flex flex-col items-center max-w-7xl mx-auto w-full">
-            <h2 className="text-2xl md:text-3xl font-extrabold mb-8 text-center text-teal-800 dark:text-teal-400 tracking-tight">
+        <section id="beneficios" className="py-16 md:py-24 px-6 flex flex-col items-center max-w-[1120px] mx-auto w-full">
+            <h2 className="text-3xl md:text-4xl font-bold mb-10 text-center text-[#0F172A] tracking-tight">
               {t("benefits.title")}
             </h2>
-            <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
-                <li className="bg-white/80 dark:bg-[#162133]/90 backdrop-blur-md rounded-xl shadow-md border border-white/50 dark:border-white/5 p-6 flex flex-col items-center hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                    <div className="w-12 h-12 flex items-center justify-center rounded-full bg-teal-100 dark:bg-teal-900/40 text-2xl mb-4 shadow-sm">
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 w-full">
+                <li className="floating-card relative bg-white dark:bg-[#111827] rounded-xl border border-[#E2E8F0] dark:border-[#334155] p-8 flex flex-col items-start before:absolute before:left-8 before:right-8 before:top-0 before:h-1 before:rounded-b-full before:bg-[#0F766E]">
+                    <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xl mb-5" aria-hidden="true">
                       🚀
                     </div>
-                    <h3 className="text-lg font-bold mb-2 text-foreground">{t("benefits.items.custom.title")}</h3>
-                    <p className="text-gray-600 dark:text-gray-300 text-center text-sm leading-relaxed">
+                    <h3 className="text-lg font-semibold mb-2 text-[#0F172A]">{t("benefits.items.custom.title")}</h3>
+                    <p className="text-[#475569] text-base leading-relaxed">
                       {t("benefits.items.custom.description")}
                     </p>
                 </li>
-                <li className="bg-white/80 dark:bg-[#162133]/90 backdrop-blur-md rounded-xl shadow-md border border-white/50 dark:border-white/5 p-6 flex flex-col items-center hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                    <div className="w-12 h-12 flex items-center justify-center rounded-full bg-teal-100 dark:bg-teal-900/40 text-2xl mb-4 shadow-sm">
+                <li className="floating-card relative bg-white dark:bg-[#111827] rounded-xl border border-[#E2E8F0] dark:border-[#334155] p-8 flex flex-col items-start before:absolute before:left-8 before:right-8 before:top-0 before:h-1 before:rounded-b-full before:bg-[#0F766E]">
+                    <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xl mb-5" aria-hidden="true">
                       💡
                     </div>
-                    <h3 className="text-lg font-bold mb-2 text-foreground">{t("benefits.items.innovation.title")}</h3>
-                    <p className="text-gray-600 dark:text-gray-300 text-center text-sm leading-relaxed">
+                    <h3 className="text-lg font-semibold mb-2 text-[#0F172A]">{t("benefits.items.innovation.title")}</h3>
+                    <p className="text-[#475569] text-base leading-relaxed">
                       {t("benefits.items.innovation.description")}
                     </p>
                 </li>
-                <li className="bg-white/80 dark:bg-[#162133]/90 backdrop-blur-md rounded-xl shadow-md border border-white/50 dark:border-white/5 p-6 flex flex-col items-center hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                    <div className="w-12 h-12 flex items-center justify-center rounded-full bg-teal-100 dark:bg-teal-900/40 text-2xl mb-4 shadow-sm">
+                <li className="floating-card relative bg-white dark:bg-[#111827] rounded-xl border border-[#E2E8F0] dark:border-[#334155] p-8 flex flex-col items-start before:absolute before:left-8 before:right-8 before:top-0 before:h-1 before:rounded-b-full before:bg-[#0F766E]">
+                    <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xl mb-5" aria-hidden="true">
                       🤝
                     </div>
-                    <h3 className="text-lg font-bold mb-2 text-foreground">{t("benefits.items.support.title")}</h3>
-                    <p className="text-gray-600 dark:text-gray-300 text-center text-sm leading-relaxed">
+                    <h3 className="text-lg font-semibold mb-2 text-[#0F172A]">{t("benefits.items.support.title")}</h3>
+                    <p className="text-[#475569] text-base leading-relaxed">
                       {t("benefits.items.support.description")}
                     </p>
                 </li>

@@ -117,7 +117,7 @@ export default function LanguageToggle() {
         <div
           role="listbox"
           aria-label="Select Language"
-          className="absolute right-0 top-full z-[60] mt-2 min-w-44 overflow-hidden rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-gray-600 dark:bg-gray-700"
+          className="absolute right-0 top-full z-[60] mt-2 min-w-44 overflow-hidden rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#111827] py-1 shadow-[0_16px_40px_rgba(15,23,42,0.16)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.52)]"
         >
           <p className="px-4 py-2 text-sm font-bold text-gray-900 dark:text-gray-100">
             Select Language

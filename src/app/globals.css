@@ -5,17 +5,30 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #68ABAD;
-  --foreground: #253439;
-  --brand-blue: #68ABAD;
-  --brand-dark: #253439;
-  /* Chrome (header / nav / footer): vivid teal, WCAG-safe with white text */
-  --chrome: #0f6b73;
+  --background: #ffffff;
+  --foreground: #475569;
+  --brand-blue: #0f766e;
+  --brand-dark: #0f172a;
+  --chrome: #ffffff;
   --chrome-fg: #ffffff;
-  --chrome-muted: #d5f5f6;
-  --chrome-border: rgba(255, 255, 255, 0.14);
-  --chrome-hover: rgba(255, 255, 255, 0.12);
-  --chrome-accent: #5eead4;
+  --chrome-muted: #475569;
+  --chrome-border: #e2e8f0;
+  --chrome-hover: #f8fafc;
+  --chrome-accent: #0f766e;
+}
+
+.dark {
+  --background: #0b1120;
+  --foreground: #94a3b8;
+  --brand-blue: #2dd4bf;
+  --brand-dark: #f8fafc;
+  --chrome: #0f172a;
+  --chrome-fg: #f8fafc;
+  --chrome-muted: #94a3b8;
+  --chrome-border: #1e293b;
+  --chrome-hover: #1e293b;
+  --chrome-accent: #2dd4bf;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -33,30 +46,134 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
-
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    --background: #0F1724;
-    --foreground: #ededed;
-  }
+/* Z-axis composition: fixed chrome sits above the scrolling page. */
+.app-header {
+  position: relative;
+  z-index: 60;
+  box-shadow:
+    0 10px 30px rgba(15, 23, 42, 0.12),
+    0 2px 8px rgba(15, 23, 42, 0.06),
+    0 1px 0 rgba(226, 232, 240, 0.9);
+  isolation: isolate;
 }
 
-.dark {
-  --background: #0F1724;
-  --foreground: #ededed;
+.app-sidebar {
+  position: relative;
+  z-index: 40;
+  box-shadow:
+    14px 0 34px rgba(15, 23, 42, 0.10),
+    3px 0 10px rgba(15, 23, 42, 0.05);
+  isolation: isolate;
+}
+
+.page-stage {
+  position: relative;
+  z-index: 10;
+  background: var(--background);
+  perspective: 1200px;
+  box-shadow: inset 18px 0 44px rgba(15, 23, 42, 0.025);
+  isolation: isolate;
+}
+
+.floating-card {
+  position: relative;
+  z-index: 20;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 2px 4px rgba(15, 23, 42, 0.08),
+    0 12px 24px rgba(15, 23, 42, 0.10),
+    0 28px 56px rgba(15, 23, 42, 0.11);
+  transform: translateZ(0);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.floating-card:hover {
+  transform: translateY(-4px) translateZ(12px);
+  box-shadow:
+    0 4px 8px rgba(15, 23, 42, 0.10),
+    0 18px 36px rgba(15, 23, 42, 0.13),
+    0 38px 76px rgba(15, 23, 42, 0.16);
+}
+
+.dark .app-header {
+  background: #111827;
+  border-bottom-color: #334155;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.42),
+    0 1px 0 rgba(71, 85, 105, 0.68),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.85);
+}
+
+.dark .app-sidebar {
+  background: #0f172a;
+  border-right-color: #334155;
+  box-shadow:
+    16px 0 38px rgba(0, 0, 0, 0.34),
+    1px 0 0 rgba(51, 65, 85, 0.62);
+}
+
+.dark .page-stage {
+  background: #0b1120;
+  box-shadow: inset 18px 0 44px rgba(0, 0, 0, 0.16);
+}
+
+.dark .floating-card {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.32),
+    0 12px 28px rgba(0, 0, 0, 0.38),
+    0 28px 64px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.dark .floating-card:hover {
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.38),
+    0 18px 36px rgba(0, 0, 0, 0.48),
+    0 36px 72px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+::selection {
+  background: #ccfbf1;
+  color: #0f172a;
+}
+
+a,
+button,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4 {
+  color: #f8fafc;
+}
+
+p {
+  max-width: 65ch;
 }
 
 .bg-brand-dynamic {
-  background-color: var(--brand-dark);
-  color: var(--brand-blue);
-}
-
-.dark .bg-brand-dynamic {
-  background-color: var(--brand-blue);
-  color: var(--brand-dark);
+  background-color: #f8fafc;
+  color: #0f172a;
 }
 
 .bg-custom {
@@ -66,7 +183,7 @@ body {
 
 .bg-chrome {
   background-color: var(--chrome);
-  color: var(--chrome-fg);
+  color: #0f172a;
 }
 
 .border-chrome {
@@ -83,4 +200,62 @@ body {
 
 .hover-chrome:hover {
   background-color: var(--chrome-hover);
+}
+
+.dark [class*="bg-white"] {
+  background-color: #111827;
+}
+
+.dark [class*="bg-[#F8FAFC]"] {
+  background-color: #111827;
+}
+
+.dark [class*="bg-[#EEF2F6]"] {
+  background-color: #111827;
+}
+
+.dark [class*="border-[#E2E8F0]"] {
+  border-color: #334155;
+}
+
+.dark [class*="border-[#CBD5E1]"] {
+  border-color: #334155;
+}
+
+.dark [class*="text-[#0F172A]"] {
+  color: #f8fafc;
+}
+
+.dark [class*="text-[#475569]"] {
+  color: #94a3b8;
+}
+
+.dark [class*="text-[#0F766E]"] {
+  color: #2dd4bf;
+}
+
+.dark .bg-brand-dynamic {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+.dark .description-service,
+.dark .title-service {
+  color: #94a3b8;
+}
+
+.dark .title-service {
+  color: #f8fafc;
+}
+
+.dark .service-icon {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+.dark input,
+.dark textarea {
+  background-color: #111827;
+  border-color: #334155;
+  color: #f8fafc;
 }

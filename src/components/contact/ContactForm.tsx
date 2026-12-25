@@ -47,12 +47,12 @@ export default function ContactForm({
   const [errorKey, setErrorKey] = useState<string | null>(null);
 
   const surfaceClass = elevated
-    ? "border border-teal-200 bg-white p-6 shadow-lg dark:border-white/10 dark:bg-white/5 dark:shadow-none"
-    : "border border-teal-100/60 bg-white/80 p-6 dark:border-white/10 dark:bg-white/5";
+    ? "border border-[#E2E8F0] bg-white p-6 shadow-[0_8px_28px_rgba(15,23,42,0.05)]"
+    : "border border-[#E2E8F0] bg-white p-6";
 
   const successSurfaceClass = elevated
-    ? "border border-teal-200 bg-white p-6 shadow-lg dark:border-teal-800 dark:bg-teal-950/40 dark:shadow-none"
-    : "border border-teal-200 bg-teal-50/80 p-6 dark:border-teal-800 dark:bg-teal-950/40";
+    ? "border border-[#E2E8F0] bg-[#F8FAFC] p-6"
+    : "border border-[#E2E8F0] bg-[#F8FAFC] p-6";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -104,7 +104,7 @@ export default function ContactForm({
         className={`rounded-2xl text-center ${successSurfaceClass} ${className}`}
         role="status"
       >
-        <p className="text-lg font-semibold text-teal-800 dark:text-teal-200">
+        <p className="text-lg font-semibold text-[#0F766E]">
           {t("success")}
         </p>
       </div>
@@ -114,14 +114,14 @@ export default function ContactForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className={`relative space-y-4 rounded-2xl ${surfaceClass} ${className}`}
+      className={`relative space-y-4 rounded-xl ${surfaceClass} ${className}`}
       noValidate
     >
       <div>
-        <h3 className="text-lg font-bold text-teal-800 dark:text-teal-300">
+        <h3 className="text-lg font-semibold text-[#0F172A]">
           {t("title")}
         </h3>
-        <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+        <p className="mt-1 text-sm text-[#475569]">
           {t("subtitle")}
         </p>
       </div>
@@ -149,7 +149,7 @@ export default function ContactForm({
             required
             maxLength={120}
             autoComplete="name"
-            className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-[#0F172A] outline-none focus:border-[#0F766E]"
           />
         </label>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -160,7 +160,7 @@ export default function ContactForm({
             required
             maxLength={200}
             autoComplete="email"
-            className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-[#0F172A] outline-none focus:border-[#0F766E]"
           />
         </label>
       </div>
@@ -172,7 +172,7 @@ export default function ContactForm({
           required
           maxLength={4000}
           rows={4}
-          className="mt-1 w-full resize-y rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+          className="mt-1 w-full resize-y rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-[#0F172A] outline-none focus:border-[#0F766E]"
         />
       </label>
 
@@ -185,7 +185,7 @@ export default function ContactForm({
       <button
         type="submit"
         disabled={status === "loading"}
-        className="inline-flex w-full items-center justify-center rounded-lg bg-linear-to-r from-teal-600 to-emerald-600 dark:from-teal-700 dark:to-emerald-700 px-6 py-3 font-bold text-white transition hover:shadow-lg hover:shadow-teal-500/30 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+        className="inline-flex w-full items-center justify-center rounded-lg bg-[#0F766E] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#115E59] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
       >
         {status === "loading" ? t("submitting") : t("submit")}
       </button>

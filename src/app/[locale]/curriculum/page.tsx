@@ -137,15 +137,15 @@ export default async function CurriculumPage({
           }),
         }}
       />
-      <div className="min-h-screen bg-teal-50/40 dark:bg-[#0b111a] py-4 sm:py-10 print:bg-white print:py-0">
-        <div className="mx-auto w-full max-w-[850px] bg-white shadow-xl print:shadow-none font-sans text-gray-800 text-[13.5px] leading-snug px-6 sm:px-16 py-8 sm:py-14">
+      <div className="min-h-screen bg-white dark:bg-[#0b1120] py-8 sm:py-16 print:bg-white print:py-0">
+        <div className="mx-auto w-full max-w-[850px] bg-white border border-[#E2E8F0] rounded-xl shadow-[0_12px_36px_rgba(15,23,42,0.08)] print:border-0 print:rounded-none print:shadow-none font-sans text-[#475569] text-[13.5px] leading-snug px-6 sm:px-16 py-8 sm:py-14">
 
           {/* ── ENCABEZADO ── */}
           <header className="mb-8 flex flex-col items-center">
-            <h1 className="text-[28px] sm:text-[36px] font-bold uppercase tracking-wide text-[#78A4B2] leading-tight text-center">
+            <h1 className="text-[28px] sm:text-[36px] font-bold uppercase tracking-wide text-[#0F172A] leading-tight text-center">
               {t("header.name")}
             </h1>
-            <p className="text-[14px] text-gray-800 mt-2 font-medium text-center">
+            <p className="text-[14px] text-[#475569] mt-2 font-medium text-center">
               {t("header.role")}
             </p>
 
@@ -155,20 +155,20 @@ export default async function CurriculumPage({
                   location="curriculum_header"
                   locale={locale}
                   message={hiringMessage}
-                  className="flex items-center gap-2 hover:opacity-80 text-[#78A4B2]"
+                  className="flex items-center gap-2 hover:text-[#0F766E] text-[#0F766E]"
                 >
                   <WhatsappIcon />
                   <span className="underline">+57 3016328564</span>
                 </ContactCTA>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="flex items-center gap-2 hover:opacity-80 text-[#78A4B2]"
+                  className="flex items-center gap-2 hover:text-[#0F766E] text-[#0F766E]"
                 >
                   <EmailIcon />
                   <span className="underline">{siteConfig.email}</span>
                 </a>
               </div>
-              <div className="flex gap-4 text-gray-800">
+              <div className="flex gap-4 text-[#475569]">
                 <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="hover:opacity-80"><LinkedinIcon /></a>
                 <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="hover:opacity-80"><GithubIcon /></a>
               </div>
@@ -188,14 +188,14 @@ export default async function CurriculumPage({
               <div key={entry.key} className="mt-4 mb-6">
                 <div className="text-[14px] leading-tight">
                   <p className="font-bold">
-                    <span className="text-[#78A4B2]">{entry.role}</span>
+                    <span className="text-[#0F766E]">{entry.role}</span>
                     {" | "}
                     {entry.projectLink ? (
                       <a
                         href={entry.projectLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#78A4B2] underline hover:opacity-80"
+                        className="text-[#0F766E] underline hover:text-[#115E59]"
                       >
                         {entry.company}
                       </a>
@@ -208,7 +208,7 @@ export default async function CurriculumPage({
                     <Link
                       href="/portfolio"
                       locale={locale}
-                      className="text-[12px] font-semibold text-[#78A4B2] underline underline-offset-2 hover:opacity-80"
+                      className="text-[12px] font-semibold text-[#0F766E] underline underline-offset-2 hover:text-[#115E59]"
                     >
                       {t("portfolioLinkLabel")}
                     </Link>
@@ -274,15 +274,15 @@ export default async function CurriculumPage({
 
         {/* Hiring CTA — outside print CV card */}
         <div className="mx-auto w-full max-w-[850px] mt-8 px-4 print:hidden space-y-6">
-          <div className="rounded-3xl bg-linear-to-r from-teal-600 to-emerald-600 dark:from-teal-800 dark:to-[#0d211e] p-8 md:p-10 text-center text-white shadow-xl">
-            <h2 className="text-2xl md:text-3xl font-extrabold mb-3">{t("finalCta.title")}</h2>
-            <p className="text-base md:text-lg text-white/90 mb-8">{t("finalCta.description")}</p>
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-8 md:p-10 text-center shadow-[0_8px_28px_rgba(15,23,42,0.05)]">
+            <h2 className="text-2xl md:text-3xl font-bold mb-3 text-[#0F172A]">{t("finalCta.title")}</h2>
+            <p className="text-base md:text-lg text-[#475569] mb-8">{t("finalCta.description")}</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <ContactCTA
                 location="curriculum_final"
                 locale={locale}
                 message={hiringMessage}
-                className="px-8 py-4 bg-white text-teal-800 dark:text-teal-900 font-bold rounded-lg hover:bg-teal-50 transition-all duration-300"
+                className="px-8 py-4 bg-[#0F766E] text-white font-semibold rounded-lg border border-[#0F766E] hover:bg-[#115E59] transition-colors"
               >
                 {t("finalCta.whatsapp")}
               </ContactCTA>
@@ -290,7 +290,7 @@ export default async function CurriculumPage({
                 href={socialLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-4 bg-white/20 text-white font-bold rounded-lg border-2 border-white/40 hover:bg-white/30 transition-all duration-300 text-center"
+                className="px-8 py-4 bg-white text-[#0F172A] font-semibold rounded-lg border border-[#E2E8F0] hover:border-[#0F766E] transition-colors text-center"
               >
                 {t("finalCta.linkedin")}
               </a>
@@ -315,7 +315,7 @@ export default async function CurriculumPage({
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mb-7">
-      <h2 className="text-[#78A4B2] text-[17px] font-bold uppercase tracking-wide border-b-[2.5px] border-[#78A4B2] pb-1">
+      <h2 className="text-[#0F172A] text-[17px] font-bold uppercase tracking-wide border-b border-[#E2E8F0] pb-2">
         {title}
       </h2>
       {children}
@@ -324,7 +324,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 function Bullet() {
-  return <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#78A4B2] mt-[7px] mr-2.5 shrink-0 opacity-90"></span>;
+  return <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#0F766E] mt-[7px] mr-2.5 shrink-0"></span>;
 }
 
 function WhatsappIcon() {
